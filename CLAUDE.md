@@ -1,6 +1,6 @@
 # Melete
 
-Version: v3.1 (web, iOS, macOS share one version from 3.0 on)
+Web, iOS and macOS share one version (from 3.0 on).
 
 Was Sparkjar, then Hotaru, Hikko and Thinkpond. Melete since 2026-10-19, named for the Muse of thought. Brand and design system: `brand/BRAND.md`. Open work lives in `roadmap.md`.
 

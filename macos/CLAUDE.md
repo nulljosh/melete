@@ -1,5 +1,5 @@
 # Melete macOS
-v3.1
+
 ## Rules
 - macOS 14+, SwiftUI, @Observable
 - Sidebar navigation: Feed, Create, Profile
