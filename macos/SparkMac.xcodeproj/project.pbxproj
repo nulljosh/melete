@@ -10,27 +10,27 @@
 		00DB6BAF58FE4EFFC663EF67 /* Melete.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6BFCFFE12153FAC74C7D3001 /* Melete.icon */; };
 		00E8400C6240F74C3D445849 /* WidgetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294F5DFCA4BD9F9BA9D2C9CB /* WidgetModels.swift */; };
 		0933738EE0C22BB1E013E2A9 /* IdeaBaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 419B97D24AE7CEE7CD3F8834 /* IdeaBaseView.swift */; };
+		0C9B128D27ED8B7061EF1FF0 /* SparkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE6D0540F7655770DB662D8 /* SparkApp.swift */; };
 		1FB3C9DF0D4386D0638DF4C2 /* SparkWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C78319D7A13546FEFEF8D95 /* SparkWidgets.swift */; };
 		2A6143ECEF03DCAA2A87679F /* AppStoreMatches.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94AC9BBD8C22F83CC5ACDC8E /* AppStoreMatches.swift */; };
 		2D7D24763BBEB77C38BD1666 /* CommentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E6BA1107B7D5BFFC20826EE /* CommentsView.swift */; };
 		378C468D826ECEF28BE86A5D /* PostDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDDFD38EAE1F6390CB1F6022 /* PostDetailView.swift */; };
 		39C315CF19436D7A48CFD3ED /* NewPostsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62495CDF2F3E83858E168557 /* NewPostsWidget.swift */; };
-		4FA799B2AAB98A570E0A083B /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = "TEMP_1A95079B-D763-4508-8347-A39A6A1C41BC" /* TutorialView.swift */; };
 		5375E5AEA1CFBACE277A60C1 /* FeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9688E45EE5693615BD22E07A /* FeedView.swift */; };
 		5C678F928B8C9B9D3F58CC70 /* Comment.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA19718C5484AB4401241487 /* Comment.swift */; };
 		5CF6CFD86638EE4BA2467E45 /* Post.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BAF447247DB6DAB1767FD86 /* Post.swift */; };
-		63302E9739DBF7A1DF7EB1A7 /* SparkApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = "TEMP_50DA25AB-D32D-4DFA-98D5-47B1532B6316" /* SparkApp.swift */; };
 		70C6AD06D0353860A566CDB2 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 021CF8B1454D8E8D36B9DD30 /* AppState.swift */; };
+		74266F5299AA3C09E1E03EC5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 70062A282D09A5ED750404F0 /* Assets.xcassets */; };
 		75AABDEBC93CD45ECE8730BA /* CreateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D9C9AA16639DE94461933A /* CreateView.swift */; };
 		760794207D9A35DC2EE244C9 /* SparkWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 097EA01C2BE79648AFAD5147 /* SparkWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		775EA22D31E08531145ABE76 /* HotPostsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5518274D1D7E8C30F63F47 /* HotPostsProvider.swift */; };
 		7A40742EECC44C39B58F4544 /* StatsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA957152FAE1B1C9030BB9D9 /* StatsProvider.swift */; };
-		7AF2C05EEB4615430A5352ED /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = "TEMP_BF29763A-EB2B-44A4-B881-0FEEE8FECA04" /* Assets.xcassets */; };
 		89117C5776CDCAF5A7F7F833 /* SharedComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C568A36C6D7D6F8A8C829A4 /* SharedComponents.swift */; };
-		ADE3B679B857DC129D641458 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = "TEMP_75D51A7D-53C1-4DF5-B506-36B9CFC2C659" /* ContentView.swift */; };
+		9DA56D6F355242461B50469E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E2F7830974DC19D2D7F5BE /* ContentView.swift */; };
 		B547E841A64621EC380F24F8 /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46AEF0A094E37D5677D2E1E3 /* User.swift */; };
 		BA24326F970B7E679EB465D9 /* NewPostsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22480DF94687E70C27A1AD5E /* NewPostsProvider.swift */; };
 		BD7802CB5DC12C5D6F4BECB0 /* SparkAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = E45F610237B5860FE9BB69D9 /* SparkAPI.swift */; };
+		C3719CB620F8F542E8E42854 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE1370E95F92AB6AA059722D /* TutorialView.swift */; };
 		CF7D5E72CC7F1A2042D6E77D /* WidgetAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FF007CBC6917A8364DF7D7A /* WidgetAPI.swift */; };
 		DF7C07C74BDE4D15CD20BAB0 /* AuthSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D30C8A2E35F2E19DE87BBD5 /* AuthSheet.swift */; };
 		E3673FBD69622F611E511F00 /* MeletePro.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FC65E37B20F73D7D02C2910 /* MeletePro.swift */; };
@@ -74,6 +74,7 @@
 		412163F5ABB42D99F51418E5 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		419B97D24AE7CEE7CD3F8834 /* IdeaBaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IdeaBaseView.swift; sourceTree = "<group>"; };
 		46AEF0A094E37D5677D2E1E3 /* User.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
+		5AE6D0540F7655770DB662D8 /* SparkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkApp.swift; sourceTree = "<group>"; };
 		5BAF447247DB6DAB1767FD86 /* Post.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Post.swift; sourceTree = "<group>"; };
 		5C78319D7A13546FEFEF8D95 /* SparkWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkWidgets.swift; sourceTree = "<group>"; };
 		5D30C8A2E35F2E19DE87BBD5 /* AuthSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthSheet.swift; sourceTree = "<group>"; };
@@ -81,11 +82,13 @@
 		5FC65E37B20F73D7D02C2910 /* MeletePro.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeletePro.swift; sourceTree = "<group>"; };
 		62495CDF2F3E83858E168557 /* NewPostsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewPostsWidget.swift; sourceTree = "<group>"; };
 		6BFCFFE12153FAC74C7D3001 /* Melete.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = Melete.icon; sourceTree = "<group>"; };
+		70062A282D09A5ED750404F0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		78E6F488ADD44B2214E56FB8 /* StatsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsWidget.swift; sourceTree = "<group>"; };
 		8C41519D66928DE2043C7198 /* KeychainHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainHelper.swift; sourceTree = "<group>"; };
 		8E6BA1107B7D5BFFC20826EE /* CommentsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommentsView.swift; sourceTree = "<group>"; };
 		94AC9BBD8C22F83CC5ACDC8E /* AppStoreMatches.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStoreMatches.swift; sourceTree = "<group>"; };
 		9688E45EE5693615BD22E07A /* FeedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedView.swift; sourceTree = "<group>"; };
+		99E2F7830974DC19D2D7F5BE /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		9C568A36C6D7D6F8A8C829A4 /* SharedComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedComponents.swift; sourceTree = "<group>"; };
 		ABD19DFE2D59432C8CC826F9 /* HotPostsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotPostsWidget.swift; sourceTree = "<group>"; };
 		CDDFD38EAE1F6390CB1F6022 /* PostDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailView.swift; sourceTree = "<group>"; };
@@ -93,12 +96,7 @@
 		DA957152FAE1B1C9030BB9D9 /* StatsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsProvider.swift; sourceTree = "<group>"; };
 		E45F610237B5860FE9BB69D9 /* SparkAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkAPI.swift; sourceTree = "<group>"; };
 		E5D9C9AA16639DE94461933A /* CreateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateView.swift; sourceTree = "<group>"; };
-		"TEMP_1A95079B-D763-4508-8347-A39A6A1C41BC" /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
-		"TEMP_396EB212-95A1-4E5A-AF90-2A5B567399F3" /* SparkMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SparkMac.entitlements; sourceTree = "<group>"; };
-		"TEMP_3EE6860F-2425-4E7A-8043-E22F03282B74" /* SparkWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SparkWidgets.entitlements; sourceTree = "<group>"; };
-		"TEMP_50DA25AB-D32D-4DFA-98D5-47B1532B6316" /* SparkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkApp.swift; sourceTree = "<group>"; };
-		"TEMP_75D51A7D-53C1-4DF5-B506-36B9CFC2C659" /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		"TEMP_BF29763A-EB2B-44A4-B881-0FEEE8FECA04" /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		EE1370E95F92AB6AA059722D /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -123,7 +121,11 @@
 		2A56C78D8ABED76A06A6DF72 = {
 			isa = PBXGroup;
 			children = (
+				70062A282D09A5ED750404F0 /* Assets.xcassets */,
+				99E2F7830974DC19D2D7F5BE /* ContentView.swift */,
 				6BFCFFE12153FAC74C7D3001 /* Melete.icon */,
+				5AE6D0540F7655770DB662D8 /* SparkApp.swift */,
+				EE1370E95F92AB6AA059722D /* TutorialView.swift */,
 				D50811BE7CEB69E2F5A27385 /* API */,
 				43BB509B18F85D75275B0991 /* melete */,
 				DA54ABBDDBD1632E7B0DF4B7 /* Models */,
@@ -225,23 +227,6 @@
 			path = Views;
 			sourceTree = "<group>";
 		};
-		"TEMP_CBA979B9-FADF-4A54-AD68-032E66106A82" /* . */ = {
-			isa = PBXGroup;
-			children = (
-				"TEMP_BF29763A-EB2B-44A4-B881-0FEEE8FECA04" /* Assets.xcassets */,
-				"TEMP_3EE6860F-2425-4E7A-8043-E22F03282B74" /* SparkWidgets.entitlements */,
-				"TEMP_396EB212-95A1-4E5A-AF90-2A5B567399F3" /* SparkMac.entitlements */,
-				"TEMP_50DA25AB-D32D-4DFA-98D5-47B1532B6316" /* SparkApp.swift */,
-				"TEMP_1A95079B-D763-4508-8347-A39A6A1C41BC" /* TutorialView.swift */,
-				"TEMP_75D51A7D-53C1-4DF5-B506-36B9CFC2C659" /* ContentView.swift */,
-				DA54ABBDDBD1632E7B0DF4B7 /* Models */,
-				D50811BE7CEB69E2F5A27385 /* API */,
-				D50C5110C9612B586C19A437 /* Views */,
-			);
-			name = .;
-			path = .;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -326,7 +311,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7AF2C05EEB4615430A5352ED /* Assets.xcassets in Resources */,
+				74266F5299AA3C09E1E03EC5 /* Assets.xcassets in Resources */,
 				00DB6BAF58FE4EFFC663EF67 /* Melete.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -343,7 +328,7 @@
 				DF7C07C74BDE4D15CD20BAB0 /* AuthSheet.swift in Sources */,
 				5C678F928B8C9B9D3F58CC70 /* Comment.swift in Sources */,
 				2D7D24763BBEB77C38BD1666 /* CommentsView.swift in Sources */,
-				ADE3B679B857DC129D641458 /* ContentView.swift in Sources */,
+				9DA56D6F355242461B50469E /* ContentView.swift in Sources */,
 				75AABDEBC93CD45ECE8730BA /* CreateView.swift in Sources */,
 				5375E5AEA1CFBACE277A60C1 /* FeedView.swift in Sources */,
 				0933738EE0C22BB1E013E2A9 /* IdeaBaseView.swift in Sources */,
@@ -353,8 +338,8 @@
 				378C468D826ECEF28BE86A5D /* PostDetailView.swift in Sources */,
 				EE11BE0B46C8A4E2662AD43F /* ProfileView.swift in Sources */,
 				BD7802CB5DC12C5D6F4BECB0 /* SparkAPI.swift in Sources */,
-				63302E9739DBF7A1DF7EB1A7 /* SparkApp.swift in Sources */,
-				4FA799B2AAB98A570E0A083B /* TutorialView.swift in Sources */,
+				0C9B128D27ED8B7061EF1FF0 /* SparkApp.swift in Sources */,
+				C3719CB620F8F542E8E42854 /* TutorialView.swift in Sources */,
 				B547E841A64621EC380F24F8 /* User.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

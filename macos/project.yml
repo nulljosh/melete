@@ -14,21 +14,14 @@ targets:
     type: application
     platform: macOS
     sources:
-      - path: .
-        excludes:
-          - "*.xcodeproj"
-          - "*.yml"
-          - ".git"
-          - ".gitignore"
-          - "README.md"
-          - "CLAUDE.md"
-          - "icon.svg"
-          - "architecture.svg"
-          - ".asc"
-          - "fastlane"
-          - "ExportOptions.plist"
-          - "SparkWidgets-Info.plist"
-          - "Melete.icon"
+      # Listed one by one: `path: .` put these folders in two groups, and Xcode 26 then looked for the files in the wrong place.
+      - API
+      - Models
+      - Views
+      - ContentView.swift
+      - SparkApp.swift
+      - TutorialView.swift
+      - Assets.xcassets
       - path: ../ios/Views/MeletePro.swift   # one file for both apps
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
       - path: Melete.icon
