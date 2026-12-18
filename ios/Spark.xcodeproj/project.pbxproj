@@ -16,6 +16,7 @@
 		1F51D19D0D3960BB3465082C /* MockSparkAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D097456B9B4019A62DAFD19A /* MockSparkAPI.swift */; };
 		3BE18CFD6685BBBE0A74BDE0 /* WidgetModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0898E71C0CEFF299EFBFA853 /* WidgetModels.swift */; };
 		3D75CDDDAB6B65F8E190B7CE /* WhatsNewSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CC7338A6C51A23B1D31EB50 /* WhatsNewSheet.swift */; };
+		4034EBBED4C1506FED1E3A12 /* Melete.storekit in Resources */ = {isa = PBXBuildFile; fileRef = CEEE2E0C9F174CC022A29166 /* Melete.storekit */; };
 		40AD05F2148EC4FE7998C284 /* IdeaBaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1501FA47BBCDCBAF7F4F3F27 /* IdeaBaseView.swift */; };
 		47A294EE4FE183EBBF7397CD /* UserProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B888EDFCBF793441DF737D48 /* UserProfileTests.swift */; };
 		558F7196EF9181CD1879CF32 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B23B07DDF4343882C014BB40 /* Assets.xcassets */; };
@@ -133,6 +134,7 @@
 		BEB8045E1001B98A7884DA94 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C42389D2B2CA4C7C815C9B52 /* SparkApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkApp.swift; sourceTree = "<group>"; };
 		CC65BD59C2B1BE6E8F51A6E8 /* PaywallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallTests.swift; sourceTree = "<group>"; };
+		CEEE2E0C9F174CC022A29166 /* Melete.storekit */ = {isa = PBXFileReference; path = Melete.storekit; sourceTree = "<group>"; };
 		D097456B9B4019A62DAFD19A /* MockSparkAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockSparkAPI.swift; sourceTree = "<group>"; };
 		D9BF0680CE0AA4A14B68BFE5 /* PreviewScreenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewScreenshot.swift; sourceTree = "<group>"; };
 		DDD1FBE0D0FF8E95A872574E /* SparkWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkWidgets.swift; sourceTree = "<group>"; };
@@ -224,6 +226,7 @@
 		64E65DF57DE103802B6BE041 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
+				CEEE2E0C9F174CC022A29166 /* Melete.storekit */,
 				CC65BD59C2B1BE6E8F51A6E8 /* PaywallTests.swift */,
 				D9BF0680CE0AA4A14B68BFE5 /* PreviewScreenshot.swift */,
 				72094F9C74ACA143D955E51E /* PromoTour.swift */,
@@ -359,6 +362,7 @@
 			buildConfigurationList = B1117A665957EA6990EDF11B /* Build configuration list for PBXNativeTarget "SparkUITests" */;
 			buildPhases = (
 				14090DB32974D50CA1D2B4EF /* Sources */,
+				39B0B932CEB33C49DB15C55A /* Resources */,
 			);
 			buildRules = (
 			);
@@ -429,6 +433,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				D67E60A6C672540B88AD319F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		39B0B932CEB33C49DB15C55A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4034EBBED4C1506FED1E3A12 /* Melete.storekit in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -29,7 +29,7 @@ jobs:
       - name: The Melete Pro screen on an iPhone
         run: |
           SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro Max' | sort -V | tail -1); echo "simulator: $SIM"
-          xcodebuild test -project ios/Spark.xcodeproj -scheme Spark -only-testing:SparkUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -skipPackagePluginValidation -resultBundlePath pro.xcresult CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          xcodebuild test -project ios/Spark.xcodeproj -scheme Spark -only-testing:SparkUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -skipPackagePluginValidation -resultBundlePath pro.xcresult CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- PROVISIONING_PROFILE_SPECIFIER= DEVELOPMENT_TEAM= > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
           grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
       - name: Mac build
         run: xcodebuild build -quiet -project macos/SparkMac.xcodeproj -scheme SparkMac -destination 'generic/platform=macOS' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO

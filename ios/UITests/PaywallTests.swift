@@ -1,9 +1,14 @@
+import StoreKitTest
 import XCTest
 
-/// The Melete Pro screen with the plans from App Store Connect; the picture is also the App Review image.
+/// The Melete Pro screen with the plans from Melete.storekit (Apple's own test copy can lag a day behind App Store Connect); the picture is also the App Review image.
 @MainActor
 final class PaywallTests: XCTestCase {
     func testPaywallShowsPlansTrialAndRestore() throws {
+        let store = try SKTestSession(configurationFileNamed: "Melete")
+        store.resetToDefaultState()
+        store.clearTransactions()
+        store.disableDialogs = true
         let app = XCUIApplication()
         app.launchArguments += ["UITEST_PAYWALL", "-tutorial_done", "YES", "-daily_idea", "NO", "-whats_new_seen_version", "3.2"]
         app.launch()

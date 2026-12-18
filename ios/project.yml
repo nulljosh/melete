@@ -84,6 +84,9 @@ targets:
     platform: iOS
     sources:
       - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Melete.storekit   # the plans PaywallTests shows
+        buildPhase: resources
     dependencies:
       - target: Spark
     settings:
