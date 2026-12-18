@@ -6,6 +6,6 @@ Body: I wanted a place to drop half-formed ideas without writing a pitch deck. M
 
 Plain JS, no build step, Cloudflare Pages and Supabase with RLS. Web, iOS, macOS, watchOS, live on the Mac App Store and the iOS App Store.
 
-Free, with a $1 one-time Spark Pro on the web for extras. Would love feedback on what's missing.
+Free, with Melete Pro ($1.99 a month or $14.99 a year, 3 days free) on the web for extras. Would love feedback on what's missing.
 
 https://melete.jaybulb.com

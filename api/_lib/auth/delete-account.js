@@ -1,5 +1,6 @@
 const { parseCookie, resolveSession, verifyToken } = require('../store');
 const { sparkRequest } = require('../spark');
+const { pro } = require('../pro');
 
 function parseToken(authHeader, cookieHeader) {
   if (authHeader && authHeader.startsWith('Bearer ')) {
@@ -29,6 +30,9 @@ module.exports = async function handler(req, res) {
   }
 
   try {
+    // Stop a paid plan first. If that fails nothing is deleted: charging someone whose account is gone is worse.
+    // 401 means the account row is already gone, so there is nothing to stop.
+    await pro(identity, 'forget', {}).catch(err => { if (err.status !== 401) throw err; });
     await sparkRequest(`users?user_id=eq.${encodeURIComponent(identity.userId)}`, {
       method: 'DELETE',
       useServiceRole: true

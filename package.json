@@ -2,7 +2,11 @@
   "name": "melete",
   "version": "3.1.1",
   "description": "Melete: a new idea every morning, voted on and checked against the App Store",
-  "keywords": ["idea-sharing", "voting", "forum"],
+  "keywords": [
+    "idea-sharing",
+    "voting",
+    "forum"
+  ],
   "main": "index.html",
   "scripts": {
     "test": "vitest run",
@@ -14,8 +18,7 @@
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "jsonwebtoken": "^9.0.3",
-    "stripe": "^22.4.0"
+    "jsonwebtoken": "^9.0.3"
   },
   "devDependencies": {
     "vitest": "^4.0.18"

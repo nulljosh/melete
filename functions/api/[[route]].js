@@ -19,7 +19,6 @@ import health from '../../api/health.js';
 import notifications from '../../api/notifications.js';
 import posts from '../../api/posts.js';
 import stripe from '../../api/stripe.js';
-import stripeWebhook from '../../api/stripe-webhook.js';
 import user from '../../api/user.js';
 import users from '../../api/users.js';
 
@@ -32,7 +31,9 @@ const handlers = {
   notifications,
   posts,
   stripe,
-  'stripe-webhook': stripeWebhook,
+  // Stripe still calls this old address with every app's events. Nothing is unlocked here any more (Epiphany's
+  // webhook does that); answering 200 stops the retries. Delete it with the endpoint in Stripe's dashboard.
+  'stripe-webhook': (req, res) => res.status(200).json({ received: true }),
   user,
   users
 };

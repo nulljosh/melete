@@ -52,7 +52,7 @@ function buildReq(request, rawBody, extraQuery) {
     url: url.pathname + url.search
   };
 
-  // stripe-webhook.js does `for await (const chunk of req)` to rebuild the
+  // A signed webhook does `for await (const chunk of req)` to rebuild the
   // raw body for signature verification. Signing over the re-serialized JSON
   // would fail, so yield the original bytes untouched.
   req[Symbol.asyncIterator] = async function* () {

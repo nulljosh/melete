@@ -8,7 +8,7 @@ Description (247): Melete is a minimal idea forum. Post an idea, vote on the one
 
 Topics: Productivity, Artificial Intelligence, Social Networking
 
-Pricing: Free. Spark Pro is $1 once, on the web.
+Pricing: Free. Melete Pro is $1.99 a month or $14.99 a year, 3 days free, on the web.
 
 Links
 Web: https://melete.jaybulb.com
@@ -23,4 +23,4 @@ I wanted a place to drop half-formed ideas without the pressure of a full pitch 
 
 It runs as a PWA on the web and as native apps on iOS, macOS, and watchOS, with Face ID or Touch ID sign-in on iOS. Filter by category, sort by Hot or New, cluster related ideas into Idea Bases, export a thread as markdown. No ads, no growth hacks, just a fast feed and a way to see if an idea has legs before you commit a weekend to it.
 
-macOS and iOS are both live on the App Store, and the web works everywhere. Free, with Spark Pro at $1 once on the web for anyone who wants to tip in for extras. The iOS build stays silent on that, App Review wants IAP for that kind of thing.
+macOS and iOS are both live on the App Store, and the web works everywhere. Free, with Melete Pro at $1.99 a month or $14.99 a year, 3 days free, on the web for anyone who wants to tip in for extras. The iOS build stays silent on that, App Review wants IAP for that kind of thing.

@@ -41,7 +41,7 @@ iPhone, Mac and Watch all use the same API. The iPhone app keeps its token in th
 
 ## Money
 
-The web offers a $1 one-time Pro unlock through Stripe, for unlimited posts and a 24-hour pin. The native apps sell nothing.
+The web offers Pro through Stripe at $1.99 a month or $14.99 a year, 3 days free: 20 brainstorms a day and a 24-hour pin. The native apps sell nothing.
 
 ## Platforms
 

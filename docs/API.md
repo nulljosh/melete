@@ -135,7 +135,7 @@ Public. Returns `{ ideaBases }`, the newest 50 by default. Use `offset` to page.
 
 ### `POST /api/ai?type=idea-base`: auth
 
-Body: `topic`, at most 200 characters. Asks the model for a cluster of ideas around one topic.
+Body: `topic`, at most 200 characters. Asks the model for a cluster of ideas around one topic. One a day, or 20 with Pro; `429` after that.
 
 ### `GET /api/ai?type=notes&id=:id`
 
@@ -149,15 +149,15 @@ Public. Returns `{ rfs, cachedAt }`, a list of current Y Combinator Requests for
 
 ### `GET /api/stripe?action=status`: auth
 
-Returns `{ isPro }`.
+Returns `{ isPro, source, trial }`. `source` is `stripe`, `apple`, `early` (joined before Pro existed) or null. `trial` says whether the 3 free days are still unused.
 
 ### `POST /api/stripe?action=checkout`: auth
 
-Returns `{ url }`, a Stripe Checkout page for the one-time Pro unlock.
+Body: `plan`, `monthly` or `yearly`, and `trial`, false to pay today. Returns `{ url }`, a Stripe Checkout page. `409` if the account already has Pro.
 
-### `POST /api/stripe-webhook`
+### `POST /api/stripe?action=portal`: auth
 
-Stripe calls this. The signature is checked before anything happens. A completed checkout marks the account Pro. Clients do not call it.
+Returns `{ url }`, Stripe's page for changing the card or cancelling. `404` if there is no subscription.
 
 ## Health
 
