@@ -31,6 +31,8 @@ struct SparkApp: App {
                 ContentView()
                     .environment(appState)
                     .overlay { WhatsNewSheet() }
+                    .tracksPro(appState)
+                    .sheet(isPresented: .constant(CommandLine.arguments.contains("UITEST_PAYWALL"))) { MeleteProView(appState: appState) }  // the App Review image
 
                 if !tutorialDone {
                     TutorialView { withAnimation(.easeInOut(duration: 0.4)) { tutorialDone = true } }

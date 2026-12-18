@@ -36,6 +36,8 @@ struct IdeaBaseView: View {
                     }
                 }
 
+                MeleteProSection(appState: appState)
+
                 if !ideaBases.isEmpty {
                 Section("Recent topics") {
                         ForEach(ideaBases) { ib in

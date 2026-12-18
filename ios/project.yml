@@ -30,24 +30,17 @@ targets:
     type: application
     platform: iOS
     sources:
-      - path: .
-        excludes:
-          - "*.md"
-          - "ExportOptions*.plist"
-          - "*.xcodeproj"
-          - "*.yml"
-          - ".git"
-          - ".gitignore"
-          - "README.md"
-          - "CLAUDE.md"
-          - "architecture.svg"
-          - "SparkTests"
-          - "UITests"
-          - "scripts"
-          - "icon.svg"
-          - "fastlane"
-          - ".asc"
-          - "Melete.icon"
+      # Listed one by one: `path: .` put these folders in two groups, and Xcode 26 then looked for the files in the wrong place.
+      - API
+      - Models
+      - Views
+      - ContentView.swift
+      - SparkApp.swift
+      - TutorialView.swift
+      - View+Glass.swift
+      - WhatsNewSheet.swift
+      - Assets.xcassets
+      - PrivacyInfo.xcprivacy
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
       - path: Melete.icon
         type: file
@@ -91,6 +84,9 @@ targets:
     platform: iOS
     sources:
       - path: UITests
+        excludes: ["*.storekit"]
+      - path: UITests/Melete.storekit   # the plans PaywallTests shows
+        buildPhase: resources
     dependencies:
       - target: Spark
     settings:
