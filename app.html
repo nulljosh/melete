@@ -228,7 +228,7 @@
     </main>
 
     <button class="new-btn hidden" id="newIdeaBtn" onclick="showNewIdeaModal()">+ New Idea</button>
-    <button class="new-btn hidden" id="ideaBaseBtn" onclick="document.getElementById('ideaBaseModal').classList.add('show')" style="right:160px;background:var(--surface2);color:var(--text)">Generate Ideas</button>
+    <button class="new-btn hidden" id="ideaBaseBtn" onclick="document.getElementById('ideaBaseModal').classList.add('show')" style="right:176px;background:var(--surface2);color:var(--text)">Generate Ideas</button>
 
     <!-- Auth Modal -->
     <div class="modal" id="authModal">
@@ -284,8 +284,8 @@
             <button type="button" class="close" aria-label="Close" onclick="closeIdeaModal()">&times;</button>
             <h2 style="margin-bottom:20px">New Idea</h2>
             <div id="proBanner" style="display:none;font-size:13px;color:var(--text-secondary);margin-bottom:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px">
-                Free posts are rate-limited and don't get priority visibility.
-                <a href="#" onclick="unlockPro();return false" style="color: var(--link, var(--accent))">Unlock Pro for $1</a> for unlimited posts + 24h pinned visibility.
+                With Pro, your idea stays at the top of the feed for its first 24 hours.
+                <a href="#" onclick="showPro();return false" style="color: var(--link, var(--accent))">Get Pro</a>
             </div>
             <div id="ideaError" class="error"></div>
             <input type="text" id="title" placeholder="Title">
@@ -299,11 +299,32 @@
         <div class="modal-box">
             <button type="button" class="close" aria-label="Close" onclick="document.getElementById('ideaBaseModal').classList.remove('show')">&times;</button>
             <h2 style="margin-bottom:20px">Generate Ideas</h2>
-            <p style="font-size:13px;color:var(--text3);margin-bottom:16px">Enter a topic and Melete will generate 8 ideas and seed them into the feed.</p>
+            <p style="font-size:13px;color:var(--text3);margin-bottom:16px">Enter a topic and Melete will write three ideas for the feed. One brainstorm a day, or 20 with Pro.</p>
             <div id="ideaBaseError" class="error"></div>
             <input type="text" id="ideaBaseTopic" placeholder="Topic (e.g. sustainable cities, health tech)" maxlength="200">
             <textarea id="ideaBaseDesc" placeholder="Additional context (optional)" maxlength="500" style="margin-top:10px;height:80px"></textarea>
-            <button class="btn" onclick="submitIdeaBase()" style="margin-top:12px">Generate</button>
+            <button class="btn" id="ideaBaseGo" onclick="submitIdeaBase()" style="margin-top:12px">Generate</button>
+        </div>
+    </div>
+
+    <div class="modal" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
+        <div class="modal-box">
+            <button type="button" class="close" aria-label="Close" onclick="closePro()">&times;</button>
+            <h2 id="proTitle" style="margin-bottom:12px">Melete Pro</h2>
+            <div id="proBuy">
+                <ul style="margin:0 0 16px 18px;line-height:1.6;color:var(--text2)">
+                    <li>20 brainstorms a day instead of one</li>
+                    <li>Your ideas stay at the top for their first 24 hours</li>
+                </ul>
+                <button class="btn" data-plan="yearly" onclick="buyPro('yearly')">$14.99 a year</button>
+                <button class="btn" data-plan="monthly" onclick="buyPro('monthly')" style="margin-top:10px;background:var(--surface2);color:var(--text)">$1.99 a month</button>
+                <p id="proTerms" style="font-size:13px;color:var(--text3);margin-top:14px"></p>
+            </div>
+            <div id="proHave" style="display:none">
+                <p id="proHaveText" style="color:var(--text2);margin-bottom:16px"></p>
+                <button class="btn" id="proManage" onclick="managePro()">Manage plan</button>
+            </div>
+            <div id="proError" class="error" role="alert" style="margin-top:10px"></div>
         </div>
     </div>
 
@@ -377,7 +398,9 @@
                     const dropdown = document.createElement('div');
                     dropdown.id = 'profileDropdown';
                     dropdown.className = 'profile-dropdown';
-                    dropdown.innerHTML = `<div class="profile-dropdown-item" onclick="logout()">Logout</div>`;
+                    dropdown.innerHTML = `
+                        <div class="profile-dropdown-item" onclick="showPro()">Melete Pro</div>
+                        <div class="profile-dropdown-item" onclick="logout()">Logout</div>`;
                     menuDiv.appendChild(menuBtn);
                     menuDiv.appendChild(dropdown);
                     navDiv.appendChild(menuDiv);
@@ -432,20 +455,61 @@
         function showNewIdeaModal() {
             if (!isLoggedIn()) { showAuthModal(); return; }
             document.getElementById('ideaModal').classList.add('show');
-            fetch(`${API_BASE}/api/stripe?action=status`, { headers: { Authorization: 'Bearer ' + getToken() } })
-                .then(r => r.json())
-                .then(d => { document.getElementById('proBanner').style.display = d.isPro ? 'none' : 'block'; })
-                .catch(() => {});
+            proCall('status').then(d => { document.getElementById('proBanner').style.display = d.isPro ? 'none' : 'block'; }).catch(() => {});
         }
-        async function unlockPro() {
-            try {
-                const res = await fetch(`${API_BASE}/api/stripe?action=checkout`, {
-                    method: 'POST',
-                    headers: { Authorization: 'Bearer ' + getToken() }
-                });
-                const data = await res.json();
-                if (data.url) window.location.href = data.url;
-            } catch (e) { /* no-op, banner stays visible */ }
+
+        // Melete Pro. ?pay=now skips the free days and charges today.
+        const payNow = new URLSearchParams(location.search).get('pay') === 'now';
+        const forPro = payNow || new URLSearchParams(location.search).has('pro');
+        async function proCall(action, body) {
+            const res = await fetch(`${API_BASE}/api/stripe?action=${action}`, {
+                method: body ? 'POST' : 'GET',
+                headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + getToken() },
+                body: body && JSON.stringify(body)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Payments are unavailable, try again');
+            return data;
+        }
+        function closePro() { document.getElementById('proModal').classList.remove('show'); }
+        function drawPro(d) {
+            document.getElementById('proBuy').style.display = d.isPro ? 'none' : 'block';
+            document.getElementById('proHave').style.display = d.isPro ? 'block' : 'none';
+            document.getElementById('proManage').style.display = d.source === 'stripe' ? 'block' : 'none';
+            document.getElementById('proHaveText').textContent =
+                d.source === 'early' ? 'You joined before Pro existed, so you have all of it for free.'
+                : d.source === 'apple' ? 'You have Pro through the App Store. Manage it in your Apple account.'
+                : 'You have Pro. Thank you.';
+            document.getElementById('proTerms').textContent =
+                (d.trial && !payNow ? '3 days free, then your plan starts. ' : 'Charged today. ')
+                + 'It renews until you cancel, which you can do here any time. Prices in US dollars.';
+        }
+        async function showPro() {
+            if (!isLoggedIn()) { showAuthModal('register'); return; }
+            ['ideaModal', 'ideaBaseModal'].forEach(id => document.getElementById(id).classList.remove('show'));
+            document.getElementById('proError').textContent = '';
+            drawPro({ isPro: false, trial: true });
+            document.getElementById('proModal').classList.add('show');
+            try { drawPro(await proCall('status')); } catch (e) { document.getElementById('proError').textContent = e.message; }
+        }
+        async function goStripe(action, body) {
+            const buttons = document.querySelectorAll('#proModal .btn');
+            buttons.forEach(b => { b.disabled = true; });
+            try { location.href = (await proCall(action, body)).url; }
+            catch (e) { document.getElementById('proError').textContent = e.message; }
+            buttons.forEach(b => { b.disabled = false; });
+        }
+        const buyPro = plan => goStripe('checkout', { plan, trial: !payNow });
+        const managePro = () => goStripe('portal', {});
+        // Back from Stripe: its message can land a few seconds after the person does.
+        async function welcomePro() {
+            await showPro();
+            for (let i = 0; i < 10; i++) {
+                const d = await proCall('status').catch(() => ({}));
+                if (d.isPro) return drawPro(d);
+                await new Promise(r => setTimeout(r, 1500));
+            }
+            document.getElementById('proError').textContent = 'Your payment is still on its way. Reload in a minute.';
         }
         function closeIdeaModal() {
             document.getElementById('ideaModal').classList.remove('show');
@@ -723,6 +787,9 @@
             const description = document.getElementById('ideaBaseDesc').value.trim();
             const errorEl = document.getElementById('ideaBaseError');
             if (!topic) { errorEl.textContent = 'Topic is required'; return; }
+            const go = document.getElementById('ideaBaseGo');
+            errorEl.textContent = '';
+            go.disabled = true; go.textContent = 'Writing...';
             try {
                 const res = await fetch(`${API_BASE}/api/ai?type=idea-base`, {
                     method: 'POST',
@@ -730,12 +797,17 @@
                     body: JSON.stringify({ topic, description })
                 });
                 const data = await res.json();
-                if (!res.ok) { errorEl.textContent = data.error || 'Failed to queue idea base'; return; }
+                if (!res.ok) {
+                    errorEl.textContent = data.error || 'Failed to write ideas';
+                    if (data.pro === false) errorEl.insertAdjacentHTML('beforeend', ' <a href="#" onclick="showPro();return false" style="color:var(--link, var(--accent))">Get 20 a day with Pro</a>');
+                    return;
+                }
                 document.getElementById('ideaBaseTopic').value = '';
                 document.getElementById('ideaBaseDesc').value = '';
                 document.getElementById('ideaBaseModal').classList.remove('show');
-                alert('Ideas queued. They will be generated and posted shortly.');
+                load();
             } catch (e) { errorEl.textContent = 'Network error: ' + e.message; }
+            finally { go.disabled = false; go.textContent = 'Generate'; }
         }
 
         // Filter and sort state
@@ -999,6 +1071,11 @@
                 history.replaceState({}, '', '/app.html');
                 setTimeout(() => showAuthModal(authTab), 0);
             }
+            if (params.get('pro') || payNow) {
+                history.replaceState({}, '', '/app.html');
+                if (!isLoggedIn()) setTimeout(() => showAuthModal('login'), 0);
+                else setTimeout(params.get('pro') === 'done' ? welcomePro : showPro, 0);
+            }
             if (ghToken) {
                 setToken(ghToken);
                 // Fetch user info from token
@@ -1045,7 +1122,7 @@
         // The modal sits below this script, so wait for the DOM. Never inside the landing's embed.
         document.addEventListener('DOMContentLoaded', function() {
             const KEY = 'spark_whats_new_seen', VER = '3.1.0';
-            if (!document.documentElement.classList.contains('embed') && localStorage.getItem(KEY) !== VER) {
+            if (!forPro && !document.documentElement.classList.contains('embed') && localStorage.getItem(KEY) !== VER) {
                 const m = document.getElementById('whats-new-modal');
                 m.classList.add('show');
                 m.addEventListener('click', function(e) {

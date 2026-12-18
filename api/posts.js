@@ -1,6 +1,7 @@
 const { parseCookie, resolveSession, verifyToken } = require('./_lib/store');
 const { sparkRequest, sparkRpc } = require('./_lib/spark');
 const { getIp, checkRateLimit } = require('./_lib/ratelimit');
+const { isPro: hasPro } = require('./_lib/pro');
 
 // Minimal seed data kept only as offline fallback when spark-api is unreachable.
 // Shown only when the D1 table is empty or unreachable. Never written to the DB.
@@ -247,8 +248,7 @@ module.exports = async function handler(req, res) {
 
     let isPro = false;
     try {
-      const rows = await sparkRequest(`users?user_id=eq.${encodeURIComponent(user.userId)}&select=is_pro`);
-      isPro = Boolean(rows && rows[0] && rows[0].is_pro);
+      isPro = await hasPro(user);
     } catch (err) {
       console.error('[POSTS] Pro status lookup failed:', err.message);
     }

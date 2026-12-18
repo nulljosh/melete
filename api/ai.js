@@ -4,6 +4,7 @@ const { sparkRequest } = require('./_lib/spark');
 const { parseToken } = require('./posts');
 const { getIp, checkRateLimit } = require('./_lib/ratelimit');
 const { seedFor } = require('./_lib/seeds');
+const { isPro, BRAINSTORMS } = require('./_lib/pro');
 
 // --- gemma ---
 
@@ -239,6 +240,16 @@ async function handleIdeaBase(req, res) {
     const { topic, description } = req.body || {};
     if (!topic || typeof topic !== 'string' || topic.length > 200) {
       return res.status(400).json({ error: 'topic required (max 200 chars)' });
+    }
+
+    // Each brainstorm costs an AI call. If the Pro lookup is down, nobody who paid should be turned away.
+    const paid = await isPro(user).catch(err => { console.error('[AI] Pro lookup failed:', err.message); return true; });
+    const limit = paid ? BRAINSTORMS.pro : BRAINSTORMS.free;
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const recent = await sparkRequest(`idea_bases?created_by=eq.${encodeURIComponent(user.userId)}&created_at=gt.${encodeURIComponent(since)}&select=id&limit=${limit}`);
+    if (Array.isArray(recent) && recent.length >= limit) {
+      // The iPhone and Mac apps show this sentence as it is, so it can't mention a price.
+      return res.status(429).json({ error: `That's ${limit === 1 ? 'your brainstorm' : `all ${limit} brainstorms`} for today. Try again tomorrow.`, limit, pro: paid });
     }
 
     // The daemon that used to fill a queued topic is gone, so write the ideas now:

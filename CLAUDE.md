@@ -10,7 +10,7 @@ Was Sparkjar, then Hotaru, Hikko and Thinkpond. Melete since 2026-10-19, named f
 - Bundle ids `com.heyitsmejosh.spark`, Xcode targets `Spark` / `SparkMac`, the `spark_*` localStorage keys, and the Pages project `sparkjar`.
 
 ## Money
-Free, plus a $1 one-time unlock on the web through Stripe (live since 2026-09-06). Nothing sold in the native apps.
+Free, plus Pro on the web: $1.99 a month or $14.99 a year, 3 days free (2026-12-18, replaced the $1 unlock). Stripe lives behind api.jaybulb.com (`api/_lib/pro.js`). Accounts older than that day have Pro free. Nothing sold in the native apps yet.
 
 ## Rules
 

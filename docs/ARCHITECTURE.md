@@ -15,7 +15,7 @@ Melete is an idea forum. People post ideas, vote and comment. A model writes a b
 | Path | What it does |
 |---|---|
 | `index.html` | Landing page. Hero, feature list, links to the app and the App Store. |
-| `app.html` | The web app. Feed with sort and filters, post detail with votes and comments, create, profile, settings, the $1 Pro unlock, App Store matches in each brief, and a trademark check for brief names. |
+| `app.html` | The web app. Feed with sort and filters, post detail with votes and comments, create, profile, settings, the Pro plans, App Store matches in each brief, and a trademark check for brief names. |
 | `user.html` | Public profile page for one user. |
 | `reset.html` | Password reset page. Reads the token from the email link. |
 | `tos.html`, `support.html` | Terms of service and support. Static pages. |
@@ -66,8 +66,7 @@ Each file is a handler. `functions/api/[[route]].js` maps the URL to it. Every r
 | `users.js` | Public list of users. |
 | `avatar.js` | Avatar upload from base64 images up to 2 MB. |
 | `notifications.js` | List notifications, mark them read. |
-| `stripe.js` | Pro status and the Stripe Checkout link for the $1 unlock. |
-| `stripe-webhook.js` | Stripe events. A completed checkout sets `is_pro`. The signature is checked first. |
+| `stripe.js` | Pro status, checkout and plan management, through the shared billing in `_lib/pro.js`. |
 | `health.js` | Says whether mail can go out. Sends nothing. |
 
 ### `api/_lib/`

@@ -20,7 +20,7 @@ A feed of ideas that people post, vote on and argue about. Every morning a new o
 - Idea Bases: clusters of ideas around one topic
 - iPhone, Mac and Apple Watch apps, with Face ID or Touch ID on iPhone
 - Dark and light themes
-- $1 one-time Pro unlock on the web for unlimited posts and a 24-hour pin
+- Melete Pro on the web: $1.99 a month or $14.99 a year, 3 days free, for 20 brainstorms a day and a 24-hour pin
 
 ## Development
 

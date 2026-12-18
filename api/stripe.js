@@ -1,62 +1,32 @@
-const Stripe = require('stripe');
-const { sparkRequest } = require('./_lib/spark');
+// Buying and managing Melete Pro on the web. Stripe itself is behind the shared API; see _lib/pro.js.
+//   GET  ?action=status                        -> { isPro, source, trial }
+//   POST ?action=checkout { plan, trial }      -> { url }   trial: false pays today
+//   POST ?action=portal                        -> { url }   change card or cancel
+const { pro } = require('./_lib/pro');
 const { parseToken } = require('./posts');
+const { getIp, checkRateLimit } = require('./_lib/ratelimit');
 
-let stripe;
-function getStripe() {
-  // createFetchHttpClient is required on workerd — the SDK's default client uses
-  // node:http, which isn't available even with nodejs_compat. Same pattern as
-  // healstack/functions/api/stripe.js.
-  if (!stripe) {
-    stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-      httpClient: Stripe.createFetchHttpClient()
-    });
-  }
-  return stripe;
-}
-
-const ALLOWED_ORIGIN = 'https://melete.jaybulb.com';
+const SAY = { 404: 'No subscription to manage', 409: 'You already have Pro' };
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
   if (req.method === 'OPTIONS') return res.status(200).end();
-
   const { action } = req.query;
   const user = parseToken(req.headers.authorization, req.headers.cookie);
-
-  if (req.method === 'GET' && action === 'status') {
-    if (!user) return res.status(401).json({ error: 'Authentication required' });
-    try {
-      const rows = await sparkRequest(`users?user_id=eq.${encodeURIComponent(user.userId)}&select=is_pro`);
-      return res.status(200).json({ isPro: Boolean(rows && rows[0] && rows[0].is_pro) });
-    } catch (err) {
-      console.error('[STRIPE/status] Error:', err.message);
-      return res.status(500).json({ error: 'Failed to check pro status' });
+  if (!user) return res.status(401).json({ error: 'Authentication required' });
+  try {
+    if (req.method === 'GET' && action === 'status') {
+      const s = await pro(user);
+      return res.status(200).json({ isPro: s.pro, source: s.source, trial: s.trial });
     }
-  }
-
-  if (req.method === 'POST' && action === 'checkout') {
-    if (!user) return res.status(401).json({ error: 'Authentication required' });
-    try {
-      const session = await getStripe().checkout.sessions.create({
-        mode: 'payment',
-        payment_method_types: ['card'],
-        line_items: [{ price: process.env.STRIPE_PRICE_ID, quantity: 1 }],
-        success_url: `${ALLOWED_ORIGIN}?pro=1`,
-        cancel_url: ALLOWED_ORIGIN,
-        client_reference_id: user.userId,
-        customer_creation: 'always',
-        allow_promotion_codes: true,
-      });
-      return res.status(200).json({ url: session.url });
-    } catch (err) {
-      console.error('[STRIPE/checkout] Error:', err.message);
-      return res.status(500).json({ error: 'Checkout session creation failed' });
+    if (req.method === 'POST' && (action === 'checkout' || action === 'portal')) {
+      if (!checkRateLimit('pay:' + getIp(req), 10, 60_000)) return res.status(429).json({ error: 'Too many requests' });
+      const b = req.body || {};
+      const { url } = await pro(user, action, { plan: b.plan === 'yearly' ? 'yearly' : 'monthly', trial: b.trial !== false });
+      return res.status(200).json({ url });
     }
+  } catch (err) {
+    console.error(`[PRO/${action}]`, err.message);
+    return res.status(SAY[err.status] ? err.status : 502).json({ error: SAY[err.status] || 'Payments are unavailable, try again' });
   }
-
   return res.status(400).json({ error: 'Unknown action' });
 };
