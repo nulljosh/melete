@@ -20,6 +20,27 @@ jobs:
       - run: npm ci
       - run: npm test
 
+  apps:
+    runs-on: macos-26   # macos-15 has no iPhone simulator for its Xcode
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && (cd ios && xcodegen generate) && (cd macos && xcodegen generate)
+      - name: The Melete Pro screen on an iPhone
+        run: |
+          SIM=$(xcrun simctl list devices available | grep -oE 'iPhone [0-9]+ Pro Max' | sort -V | tail -1); echo "simulator: $SIM"
+          xcodebuild test -project ios/Spark.xcodeproj -scheme Spark -only-testing:SparkUITests/PaywallTests -destination 'platform=iOS Simulator,name='"$SIM" -skipPackagePluginValidation -resultBundlePath pro.xcresult CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:|Test Case.*failed" build.log | sort -u | head -30; tail -20 build.log; exit 1; }
+          grep -E "Test Case.*(passed|failed)|Executed" build.log | tail -5
+      - name: Mac build
+        run: xcodebuild build -quiet -project macos/SparkMac.xcodeproj -scheme SparkMac -destination 'generic/platform=macOS' -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO
+      - if: always()
+        run: xcrun xcresulttool export attachments --path pro.xcresult --output-path shots || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 5

@@ -29,6 +29,7 @@ targets:
           - "ExportOptions.plist"
           - "SparkWidgets-Info.plist"
           - "Melete.icon"
+      - path: ../ios/Views/MeletePro.swift   # one file for both apps
       # Icon Composer document, Liquid Glass layers. AppIcon.appiconset stays as the flat fallback.
       - path: Melete.icon
         type: file

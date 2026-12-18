@@ -63,6 +63,8 @@ struct ProfileView: View {
                         }
                     }
 
+                    MeleteProSection(appState: appState)
+
                     Section {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {

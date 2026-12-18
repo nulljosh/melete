@@ -248,8 +248,9 @@ async function handleIdeaBase(req, res) {
     const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     const recent = await sparkRequest(`idea_bases?created_by=eq.${encodeURIComponent(user.userId)}&created_at=gt.${encodeURIComponent(since)}&select=id&limit=${limit}`);
     if (Array.isArray(recent) && recent.length >= limit) {
-      // The iPhone and Mac apps show this sentence as it is, so it can't mention a price.
-      return res.status(429).json({ error: `That's ${limit === 1 ? 'your brainstorm' : `all ${limit} brainstorms`} for today. Try again tomorrow.`, limit, pro: paid });
+      // 403, not 429: the iPhone and Mac apps answer 429 with their own "try again shortly". They show this
+      // sentence as it is, so it can't mention a price.
+      return res.status(403).json({ error: `That's ${limit === 1 ? 'your brainstorm' : `all ${limit} brainstorms`} for today. Try again tomorrow.`, limit, pro: paid });
     }
 
     // The daemon that used to fill a queued topic is gone, so write the ideas now:

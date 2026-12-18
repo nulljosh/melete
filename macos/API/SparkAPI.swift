@@ -134,6 +134,18 @@ final class SparkAPI: SparkAPIProtocol, Sendable {
         return encoded
     }
 
+    // MARK: - Melete Pro
+
+    func proStatus() async throws -> ProStatus {
+        try await perform(try request("/api/stripe?action=status", auth: true))
+    }
+
+    /// StoreKit's signed transaction; the server checks it with Apple's certificate and gives this account Pro.
+    func sendPurchase(_ jws: String) async throws -> ProStatus {
+        let body = try JSONSerialization.data(withJSONObject: ["jws": jws])
+        return try await perform(try request("/api/stripe?action=apple", method: "POST", body: body, auth: true))
+    }
+
     // MARK: - Auth
 
     func login(username: String, password: String) async throws -> AuthResponse {

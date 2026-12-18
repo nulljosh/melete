@@ -27,6 +27,7 @@ beforeEach(() => {
     calls.push({ path, method, headers: o.headers, body: o.body && JSON.parse(o.body) });
     if (path === '/pro/melete') return plan ? Response.json(plan) : Response.json({ error: 'down' }, { status: 500 });
     if (path === '/pro/melete/checkout') return plan.pro ? Response.json({ error: 'already Pro' }, { status: 409 }) : Response.json({ url: 'https://checkout.stripe.com/x' });
+    if (path === '/pro/melete/apple') return Response.json({ pro: true, source: 'apple', trial: false });
     if (path === '/pro/melete/forget') return plan ? Response.json({ ok: true }) : Response.json({ error: 'down' }, { status: 502 });
     if (path.startsWith('/rest/idea_bases?')) return Response.json(Array.from({ length: Math.min(made, Number(path.match(/limit=(\d+)/)[1])) }, (_, id) => ({ id })));
     return Response.json([{ id: 'row' }]);
@@ -40,6 +41,11 @@ describe('buying Pro', () => {
     expect(r).toEqual({ status: 200, body: { url: 'https://checkout.stripe.com/x' } });
     expect(calls[0].headers['x-user-id']).toBe('user-ana');
     expect(calls[0].body).toEqual({ plan: 'yearly', trial: false });
+  });
+  it('passes an App Store purchase on, and only a whole one', async () => {
+    expect((await run(stripe, { method: 'POST', query: { action: 'apple' }, body: { jws: 'a.b.c' } })).body).toEqual({ isPro: true, source: 'apple', trial: false });
+    expect(calls[0]).toMatchObject({ path: '/pro/melete/apple', body: { jws: 'a.b.c' } });
+    expect((await run(stripe, { method: 'POST', query: { action: 'apple' }, body: {} })).status).toBe(400);
   });
   it('needs an account', async () => {
     expect((await run(stripe, { query: { action: 'status' }, headers: {} })).status).toBe(401);
@@ -59,7 +65,7 @@ describe('brainstorms a day', () => {
     expect((await brainstorm()).status).toBe(201);
     made = 1;
     const r = await brainstorm();
-    expect(r.status).toBe(429);
+    expect(r.status).toBe(403);
     expect(r.body.pro).toBe(false);
     expect(r.body.error).not.toMatch(/Pro|\$/);
   });
@@ -67,7 +73,7 @@ describe('brainstorms a day', () => {
     plan = { pro: true, source: 'stripe' }; made = 19;
     expect((await brainstorm()).status).toBe(201);
     made = 20;
-    expect((await brainstorm()).status).toBe(429);
+    expect((await brainstorm()).status).toBe(403);
   });
   it('does not turn anyone away when the Pro lookup is down', async () => {
     plan = null; made = 5;

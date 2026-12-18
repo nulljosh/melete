@@ -135,7 +135,7 @@ Public. Returns `{ ideaBases }`, the newest 50 by default. Use `offset` to page.
 
 ### `POST /api/ai?type=idea-base`: auth
 
-Body: `topic`, at most 200 characters. Asks the model for a cluster of ideas around one topic. One a day, or 20 with Pro; `429` after that.
+Body: `topic`, at most 200 characters. Asks the model for a cluster of ideas around one topic. One a day, or 20 with Pro; `403` after that.
 
 ### `GET /api/ai?type=notes&id=:id`
 
@@ -154,6 +154,10 @@ Returns `{ isPro, source, trial }`. `source` is `stripe`, `apple`, `early` (join
 ### `POST /api/stripe?action=checkout`: auth
 
 Body: `plan`, `monthly` or `yearly`, and `trial`, false to pay today. Returns `{ url }`, a Stripe Checkout page. `409` if the account already has Pro.
+
+### `POST /api/stripe?action=apple`: auth
+
+Body: `jws`, StoreKit's signed transaction. Gives the account the Pro it bought in the App Store. Returns the same as `status`.
 
 ### `POST /api/stripe?action=portal`: auth
 

@@ -387,6 +387,8 @@ struct ProfileView: View {
                         }
                     }
 
+                    MeleteProSection(appState: appState)
+
                     Section {
                         Button(role: .destructive) {
                             appState.logout()

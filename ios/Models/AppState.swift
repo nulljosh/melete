@@ -11,6 +11,8 @@ final class AppState {
     }
 
     var user: AuthResponse?
+    /// Melete Pro, set by `tracksPro`. Nil until the server has answered.
+    var pro: ProStatus?
     var posts: [Post] = []
     var showAuth: Bool = false
     var isLoading: Bool = false
