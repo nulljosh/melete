@@ -70,8 +70,8 @@ struct MeleteProView: View {
             guard case .success(.success(let purchase)) = result, case .verified(let tx) = purchase else { return }
             // Tell the server before finishing: an unfinished purchase comes back at the next launch if this fails.
             if let status = try? await SparkAPI.shared.sendPurchase(purchase.jwsRepresentation) {
-                appState.pro = status
                 await tx.finish()
+                appState.pro = status
             } else {
                 appState.errorBanner = "You're all paid up, but Melete couldn't be reached. Pro turns on the next time you open the app."
             }
@@ -96,11 +96,11 @@ struct MeleteProSection: View {
                 } else {
                     Button("Get Melete Pro") { showingPlans = true }
                         .accessibilityIdentifier("getPro")
+                        .sheet(isPresented: $showingPlans) { MeleteProView(appState: appState) }   // on the button: on the Section it closes itself
                 }
             } footer: {
                 Text(pro.source == "early" ? "You joined before Pro existed, so you have all of it for free." : MeletePro.words)
             }
-            .sheet(isPresented: $showingPlans) { MeleteProView(appState: appState) }
         }
     }
 }
