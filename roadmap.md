@@ -41,7 +41,6 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Thinkpond/Melete + Macheon: super stale, bad name and icon. Recreate it from first principles and give it our own LLM. Have it run 24/7?
 
 ## Ingested 2026-11-29
-- [ ] Needs consistency (old name Thinkpond still shows on the iPhone smart banner, screenshot notes/attachments/2026-11-29/23315-1.png)
 
 ## Ingested 2026-12-17
 - [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt?

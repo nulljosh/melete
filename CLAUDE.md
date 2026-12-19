@@ -58,6 +58,8 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 - worker/worker.js (cron trigger only -- calls the API above, holds no logic)
 - sw.js
 
+No `apple-itunes-app` tag on purpose: Safari's banner prints the App Store name, still Thinkpond. Put it back when the store says Melete.
+
 ## Content engine
 
 The feed generates and enriches itself server-side. There is no local daemon and no
@@ -69,7 +71,7 @@ binding, the same way nimble does.
 - Both accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich also accepts a
   signed-in user token.
 
-Cloudflare Pages cannot hold a cron trigger, so the daily 09:00 schedule lives in a
+Cloudflare Pages cannot hold a cron trigger, so the daily schedule (09:00 UTC, with second chances at 12:00 and 15:00) lives in a
 sidecar Worker (`worker/`) that does nothing but call those two endpoints. Deploy it
 with `npx wrangler deploy --config worker/wrangler.jsonc`, and set its secret with
 `npx wrangler secret put SPARK_DAEMON_SECRET --config worker/wrangler.jsonc` -- the

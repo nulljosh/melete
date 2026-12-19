@@ -21,14 +21,25 @@ async function post(path, secret, body) {
   return { status: res.status, json, text };
 }
 
+// Is today's idea (UTC) already in the feed? The later runs are second chances, not extra ideas.
+export function hasToday(posts, now = new Date()) {
+  const day = now.toISOString().slice(0, 10);
+  return posts.some(p => (p.author?.username || p.author_username) === 'gemma' && String(p.created_at || p.createdAt).startsWith(day));
+}
+
+// Throws when nothing was posted, so Cloudflare counts the run as failed. It used to log and return,
+// and the feed went quiet from 2026-12-02 without anyone noticing.
 async function run(env) {
   const secret = env.SPARK_DAEMON_SECRET;
-  if (!secret) return console.error('[cron] SPARK_DAEMON_SECRET not set');
+  if (!secret) throw new Error('[cron] SPARK_DAEMON_SECRET not set');
+
+  const feed = await (await fetch(SITE + '/api/posts')).json();
+  if (hasToday(Array.isArray(feed) ? feed : feed.posts || [])) return console.log('[cron] today already has its idea');
 
   const gen = await post('/api/ai?type=generate', secret);
   console.log(`[cron] generate -> ${gen.status}`);
   const id = gen.json && gen.json.post && gen.json.post.id;
-  if (!id) return console.error(`[cron] no post id: ${gen.text.slice(0, 200)}`);
+  if (!id) throw new Error(`[cron] generate ${gen.status}, no post: ${gen.text.slice(0, 200)}`);
 
   const enr = await post('/api/ai?type=enrich', secret, { id });
   console.log(`[cron] enrich ${id} -> ${enr.status}`);
@@ -44,7 +55,7 @@ export default {
     if (!env.SPARK_DAEMON_SECRET || auth !== 'Bearer ' + env.SPARK_DAEMON_SECRET) {
       return new Response('Unauthorized', { status: 401 });
     }
-    await run(env);
+    try { await run(env); } catch (e) { return new Response(e.message + '\n', { status: 502 }); }
     return new Response('ok\n');
   }
 };
