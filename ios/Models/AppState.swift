@@ -86,7 +86,8 @@ final class AppState {
         case .failure(let err):
             // Closing Apple's sheet is a choice, not an error.
             if (err as? ASAuthorizationError)?.code == .canceled { return }
-            error = err.localizedDescription
+            // Apple's own text is only an error number, often because the device has no Apple Account. App Review rejected Kernel over it.
+            error = "Sign in with Apple isn't available on this device right now. Use your username and password instead."
         case .success(let auth):
             guard let cred = auth.credential as? ASAuthorizationAppleIDCredential else { return }
             guard let tokenData = cred.identityToken,
