@@ -1,7 +1,3 @@
-What's New in v2.1.0
+Melete Pro is new: 20 brainstorms a day instead of one, and your new ideas stay at the top of the feed for 24 hours. The first 3 days are free. Reading, posting, voting and comments stay free.
 
-- Native iPhone, Mac, and Apple Watch companion apps
-- AI Idea Bases: generate idea clusters on any topic
-- Improved feed sorting and category filters
-- Face ID and Touch ID sign-in
-- Performance improvements and bug fixes
+A simpler feed, too. Each card shows the title, the pitch and the votes, with one switch between New and Trending. Open a card to see if the idea is already on the App Store, then read the comments. Posting a new idea now takes just a title and a description.

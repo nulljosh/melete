@@ -1,14 +1,14 @@
-Spark is the place to share ideas, vote on what matters, and explore what others are building.
+Melete is a fast, minimal idea forum. Post an idea, vote on the ones you like, and discuss. Browse a clean feed of community ideas, share your own, and watch the best ones rise to the top.
 
-Post your idea in seconds. Browse the feed by trending or newest. Vote up the ideas you love. Dive into AI-generated specs and implementation plans for the most popular posts.
+FREE
+- Read, post, vote and comment
+- New and Trending feeds
+- One brainstorm a day
 
-Features:
-- Clean, fast feed with Hot and New sorting
-- Category filters: Technology, Design, Business, Science, and more  
-- Upvote and downvote with live scores
-- AI enrichment: every popular post gets a generated spec and plan
-- Idea Bases: generate a cluster of ideas on any topic with AI
-- Comment threads on every post
-- Sign in with Face ID or Touch ID
-- Full offline support via PWA
-- Native companion apps for iPhone, Mac, and Apple Watch
+MELETE PRO
+- 20 brainstorms a day instead of one
+- Your new ideas stay at the top of the feed for 24 hours
+
+Melete Pro is $1.99 a month or $14.99 a year in US dollars, with 3 days free the first time. It renews until you cancel in your Apple account, at least a day before it ends. Joined before Pro existed? You have all of it for free.
+Terms: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy: https://melete.jaybulb.com/support.html#privacy

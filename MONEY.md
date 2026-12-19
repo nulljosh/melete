@@ -4,7 +4,7 @@ How Melete makes money. The company plan is `REVENUE.md` in the Code root; the l
 
 ## Price and rail
 
-Free on iPhone and Mac (ASC 6785162492, store name Thinkpond) and free on the web. Pro on the web is $1.99 a month or $14.99 a year, 3 days free (2026-12-18; it replaced a $1 one-time unlock nobody bought). It uses the shared billing at api.jaybulb.com (`api/_lib/pro.js`). Accounts made before that day have Pro free. The native apps sell nothing and must not mention the paid tier, since App Review needs IAP for that.
+Free on iPhone and Mac (ASC 6785162492, store name Thinkpond) and free on the web. Pro on the web is $1.99 a month or $14.99 a year, 3 days free (2026-12-18; it replaced a $1 one-time unlock nobody bought). It uses the shared billing at api.jaybulb.com (`api/_lib/pro.js`). Accounts made before that day have Pro free. The apps sell the same Pro through the App Store from 3.3. Before submitting 3.3, give App Review a demo account made after 2026-12-18 19:33 UTC: older ones have Pro free, so the reviewer would never see the plans.
 
 ## What is actually sold
 
