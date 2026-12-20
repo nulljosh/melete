@@ -44,3 +44,6 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 
 ## Ingested 2026-12-17
 - [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt?
+
+## Ingested 2026-12-19
+- [ ] (Note "Melete") Refresh app and promote.
