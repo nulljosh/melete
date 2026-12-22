@@ -5,6 +5,7 @@
   "compatibility_date": "2025-07-01",
   // Pages Functions have no cron. This is the only reason this Worker exists:
   // it holds the schedule vercel.json used to hold and calls the live API.
-  // 12:00 and 15:00 only post when the earlier run did not.
-  "triggers": { "crons": ["0 9,12,15 * * *"] }
+  // Hourly. 09:00 posts the daily idea; 12:00 and 15:00 only post when the
+  // earlier run did not. Every other run writes one missing build brief.
+  "triggers": { "crons": ["0 * * * *"] }
 }

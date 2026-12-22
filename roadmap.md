@@ -38,7 +38,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Generate new ideas every minute, day etc, using our LLMs. It could even start building them out. Ideas need to be stupid simple too.
 
 ## Ingested 2026-11-18
-- [ ] Thinkpond/Melete + Macheon: super stale, bad name and icon. Recreate it from first principles and give it our own LLM. Have it run 24/7?
+- [ ] Thinkpond/Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today). The store name is tracked above. Macheon is not in this repo. The hourly cron is in the code; deploy it with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-29
 

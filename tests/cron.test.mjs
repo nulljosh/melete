@@ -27,4 +27,23 @@ describe('daily idea cron', () => {
     expect(res.status).toBe(502);
     expect(await res.text()).toContain('AI is out');
   });
+
+  const tick = async iso => {
+    let job;
+    await worker.scheduled({ scheduledTime: Date.parse(iso) }, env, { waitUntil: p => { job = p; } });
+    return job;
+  };
+  const calls = () => fetch.mock.calls.filter(([u]) => u.includes('/api/ai')).map(([u, o]) => [u.split('type=')[1], JSON.parse(o.body).id]);
+
+  it('briefs one waiting idea in the hours between, and posts nothing', async () => {
+    site([{ id: 'post-1', enriched: true }, { id: 'post-2', enriched: false }, { id: 'seed-1', enriched: false }]);
+    await tick('2026-12-18T03:00:00Z');
+    expect(calls()).toEqual([['enrich', 'post-2']]);
+  });
+
+  it('still writes the daily idea at 09:00', async () => {
+    site([{ id: 'post-2', enriched: false }], Response.json({ post: { id: 'post-3' } }, { status: 201 }));
+    await tick('2026-12-18T09:00:00Z');
+    expect(calls()).toEqual([['generate', undefined], ['enrich', 'post-3']]);
+  });
 });

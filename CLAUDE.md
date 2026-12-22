@@ -71,8 +71,9 @@ binding, the same way nimble does.
 - Both accept `Authorization: Bearer $SPARK_DAEMON_SECRET`; enrich also accepts a
   signed-in user token.
 
-Cloudflare Pages cannot hold a cron trigger, so the daily schedule (09:00 UTC, with second chances at 12:00 and 15:00) lives in a
-sidecar Worker (`worker/`) that does nothing but call those two endpoints. Deploy it
+Cloudflare Pages cannot hold a cron trigger, so the schedule lives in a sidecar Worker (`worker/`) that does nothing but call
+those two endpoints. It runs every hour: the daily idea at 09:00 UTC (second chances
+at 12:00 and 15:00), and in every other run a brief for one post that has none. Deploy it
 with `npx wrangler deploy --config worker/wrangler.jsonc`, and set its secret with
 `npx wrangler secret put SPARK_DAEMON_SECRET --config worker/wrangler.jsonc` -- the
 value must match the one on the Pages project.
@@ -80,7 +81,7 @@ value must match the one on the Pages project.
 To fire it by hand, POST `/` on the worker with the same bearer.
 
 Backlog: `SPARK_DAEMON_SECRET=... bash scripts/backfill-enrich.sh` enriches every
-post that has no spec yet. One-off, not scheduled.
+post that has no spec yet, all at once. The hourly cron does the same one post at a time.
 
 ## Native Companions
 

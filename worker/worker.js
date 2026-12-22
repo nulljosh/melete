@@ -1,8 +1,9 @@
-// Daily trigger for the Sparkjar idea feed.
+// Hourly trigger for the Sparkjar idea feed: one new idea a day, and a build
+// brief for one older idea in every other hour.
 //
-// ponytail: no logic lives here. The generator and enricher are already in
+// ponytail: no AI logic lives here. The generator and enricher are already in
 // api/ai.js on the Pages project; this Worker exists solely because Cloudflare
-// Pages cannot hold a cron trigger. Two authenticated fetches, nothing else.
+// Pages cannot hold a cron trigger. It picks the job and makes the calls.
 // heyitsmejosh.com lapsed 2026-10-13; the cron silently posted nothing after that.
 const SITE = 'https://melete.jaybulb.com';
 
@@ -27,14 +28,29 @@ export function hasToday(posts, now = new Date()) {
   return posts.some(p => (p.author?.username || p.author_username) === 'gemma' && String(p.created_at || p.createdAt).startsWith(day));
 }
 
+// UTC hours that may write the daily idea. Every other hour only works through the backlog.
+const IDEA_HOURS = [9, 12, 15];
+
+// Write the build brief for one older idea that has none. Picked at random, so one post the model
+// keeps failing on cannot block the rest. seed-* is the offline fallback list, not real rows.
+async function briefOne(posts, secret) {
+  const waiting = posts.filter(p => p.id && !p.enriched && !String(p.id).startsWith('seed-'));
+  if (!waiting.length) return console.log('[cron] every idea has its brief');
+  const { id } = waiting[Math.floor(Math.random() * waiting.length)];
+  const enr = await post('/api/ai?type=enrich', secret, { id });
+  console.log(`[cron] backlog enrich ${id} -> ${enr.status}, ${waiting.length} were waiting`);
+  if (enr.status !== 200) throw new Error(`[cron] enrich ${id} ${enr.status}: ${enr.text.slice(0, 200)}`);
+}
+
 // Throws when nothing was posted, so Cloudflare counts the run as failed. It used to log and return,
 // and the feed went quiet from 2026-12-02 without anyone noticing.
-async function run(env) {
+async function run(env, mayPost = true) {
   const secret = env.SPARK_DAEMON_SECRET;
   if (!secret) throw new Error('[cron] SPARK_DAEMON_SECRET not set');
 
   const feed = await (await fetch(SITE + '/api/posts')).json();
-  if (hasToday(Array.isArray(feed) ? feed : feed.posts || [])) return console.log('[cron] today already has its idea');
+  const posts = Array.isArray(feed) ? feed : feed.posts || [];
+  if (!mayPost || hasToday(posts)) return briefOne(posts, secret);
 
   const gen = await post('/api/ai?type=generate', secret);
   console.log(`[cron] generate -> ${gen.status}`);
@@ -47,7 +63,7 @@ async function run(env) {
 
 export default {
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(run(env));
+    ctx.waitUntil(run(env, IDEA_HOURS.includes(new Date(event.scheduledTime).getUTCHours())));
   },
   // Manual trigger for verification; same secret gate as the API itself.
   async fetch(request, env) {

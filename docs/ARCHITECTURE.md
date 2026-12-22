@@ -8,7 +8,7 @@ Melete is an idea forum. People post ideas, vote and comment. A model writes a b
 2. The app calls `/api/*`. One Pages Function, `functions/api/[[route]].js`, sends each path to a handler in `api/`.
 3. Handlers read and write rows through the `jaybulb-api` Worker, using `api/_lib/spark.js`. Email goes out through Resend.
 4. The AI paths run `@cf/openai/gpt-oss-120b` on Workers AI through the `AI` binding. `callGemma` in `api/ai.js` makes the call.
-5. The cron Worker in `worker/` fires at 09:00 UTC. It asks for one new idea, then asks for that idea's spec and plan.
+5. The cron Worker in `worker/` fires every hour. At 09:00 UTC it asks for one new idea, then asks for that idea's spec and plan. In the other hours it asks for the spec and plan of one older idea that has none.
 
 ## Top level
 
@@ -98,10 +98,10 @@ Each file is a handler. `functions/api/[[route]].js` maps the URL to it. Every r
 
 | File | What it does |
 |---|---|
-| `worker/worker.js` | Runs at 09:00 UTC. Calls `POST /api/ai?type=generate`, then `POST /api/ai?type=enrich` for the new idea. It holds no logic of its own. A `fetch` handler runs the same job by hand, behind the same secret. |
-| `worker/wrangler.jsonc` | Worker name `sparkjar-cron`. Cron `0 9 * * *`. Set `SPARK_DAEMON_SECRET` on it with `wrangler secret put`. It must match the Pages value. |
+| `worker/worker.js` | Runs every hour. At 09:00 UTC (12:00 and 15:00 if that failed) it calls `POST /api/ai?type=generate`, then `POST /api/ai?type=enrich` for the new idea. Otherwise it calls enrich for one post without a spec. A `fetch` handler runs the same job by hand, behind the same secret. |
+| `worker/wrangler.jsonc` | Worker name `sparkjar-cron`. Cron `0 * * * *`. Set `SPARK_DAEMON_SECRET` on it with `wrangler secret put`. It must match the Pages value. |
 
-Only the new idea gets enriched. Older posts without a spec are filled in by `scripts/backfill-enrich.sh`, which is run by hand.
+Older posts without a spec are filled in one an hour. `scripts/backfill-enrich.sh`, run by hand, does them all at once.
 
 ## iPhone (`ios/`)
 
