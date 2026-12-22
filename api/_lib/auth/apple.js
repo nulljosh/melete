@@ -47,8 +47,7 @@ function verifyIdentityToken(token, { jwks, audience, clockTimestamp } = {}) {
 
   const publicKey = crypto.createPublicKey({ key: jwk, format: 'jwk' });
 
-  // `audience` accepts an array so a future web (Services ID) flow can be
-  // added alongside the native bundle-ID audience without touching this.
+  // `audience` is the bundle ID for the native apps, the Services ID for the web.
   return jwt.verify(token, publicKey, {
     algorithms: ['RS256'],
     issuer: APPLE_ISSUER,
@@ -60,8 +59,8 @@ function verifyIdentityToken(token, { jwks, audience, clockTimestamp } = {}) {
 
 function parseAudience() {
   // Native Sign in with Apple sets `aud` to the app's BUNDLE ID
-  // (com.heyitsmejosh.spark). A web flow would use a Services ID instead —
-  // comma-separate APPLE_CLIENT_ID to allow both.
+  // (com.heyitsmejosh.spark). Comma-separate to allow more than one. The web
+  // flow checks APPLE_SERVICES_ID instead, in apple-web.js.
   const raw = (process.env.APPLE_CLIENT_ID || '').trim();
   return raw ? raw.split(',').map((s) => s.trim()).filter(Boolean) : [];
 }
@@ -80,6 +79,88 @@ async function pickUniqueUsername(base, suffixSource) {
     username = `${username}_${String(suffixSource).slice(-4)}`;
   }
   return username;
+}
+
+// Verify against Apple's live keys and return the token's payload, or throw.
+async function verifyWithApple(identityToken, audience) {
+  let payload;
+  try {
+    payload = verifyIdentityToken(identityToken, { jwks: await getJwks(), audience });
+  } catch (err) {
+    // Apple rotates signing keys; one forced refresh covers a rotation
+    // that happened since our cached copy.
+    if (err.code !== 'unknown_kid') throw err;
+    payload = verifyIdentityToken(identityToken, { jwks: await getJwks({ force: true }), audience });
+  }
+  if (!payload.sub) throw new Error('apple_token_no_sub');
+  return payload;
+}
+
+// Find, link or create the account for an Apple user and start its session.
+// Shared by the native handler below and the web flow in apple-web.js.
+// Returns { token, username, userId }, or null if no account could be made.
+async function signInAppleUser(res, { appleId, email, fullName }) {
+  let rows = await sparkRequest(
+    `users?apple_id=eq.${encodeURIComponent(appleId)}&select=*`,
+    { useServiceRole: true }
+  ).catch(() => []);
+  let user = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+
+  if (!user && email) {
+    // Link to an existing account that already owns this email.
+    rows = await sparkRequest(
+      `users?email=eq.${encodeURIComponent(email)}&select=*`,
+      { useServiceRole: true }
+    ).catch(() => []);
+    if (Array.isArray(rows) && rows.length > 0) {
+      user = rows[0];
+      await sparkRequest(`users?id=eq.${user.id}`, {
+        method: 'PATCH',
+        useServiceRole: true,
+        body: { apple_id: appleId }
+      }).catch(() => {});
+    }
+  }
+
+  if (!user) {
+    const nameSeed =
+      (fullName && (fullName.givenName || fullName.familyName)
+        ? `${fullName.givenName || ''}${fullName.familyName || ''}`
+        : null) ||
+      (email ? email.split('@')[0] : null) ||
+      `apple_${appleId.slice(-6)}`;
+
+    const username = await pickUniqueUsername(nameSeed, appleId);
+    const userId = `ap-${crypto.randomBytes(8).toString('hex')}`;
+
+    const newRows = await sparkRequest('users', {
+      method: 'POST',
+      useServiceRole: true,
+      body: {
+        user_id: userId,
+        username,
+        email,
+        apple_id: appleId,
+        password_hash: null,
+        password_salt: null,
+        created_at: new Date().toISOString()
+      }
+    });
+    user = Array.isArray(newRows) ? newRows[0] : newRows;
+  }
+
+  if (!user) return null;
+
+  const mapped = {
+    userId: user.user_id || user.id,
+    username: user.username,
+    email: user.email
+  };
+  const token = issueToken(mapped);
+  const session = createSession({ user: mapped, token });
+  setSessionCookie(res, session.id);
+
+  return { token, username: mapped.username, userId: mapped.userId };
 }
 
 module.exports = async function handler(req, res) {
@@ -101,26 +182,9 @@ module.exports = async function handler(req, res) {
 
   let payload;
   try {
-    let jwks = await getJwks();
-    try {
-      payload = verifyIdentityToken(identityToken, { jwks, audience });
-    } catch (err) {
-      // Apple rotates signing keys; one forced refresh covers a rotation
-      // that happened since our cached copy.
-      if (err.code === 'unknown_kid') {
-        jwks = await getJwks({ force: true });
-        payload = verifyIdentityToken(identityToken, { jwks, audience });
-      } else {
-        throw err;
-      }
-    }
+    payload = await verifyWithApple(identityToken, audience);
   } catch (err) {
     console.error('[APPLE AUTH] token verification failed:', err.message);
-    return res.status(401).json({ error: 'Invalid Apple credentials' });
-  }
-
-  const appleId = payload.sub;
-  if (!appleId) {
     return res.status(401).json({ error: 'Invalid Apple credentials' });
   }
 
@@ -130,73 +194,9 @@ module.exports = async function handler(req, res) {
   const email = payload.email || clientEmail || null;
 
   try {
-    let rows = await sparkRequest(
-      `users?apple_id=eq.${encodeURIComponent(appleId)}&select=*`,
-      { useServiceRole: true }
-    ).catch(() => []);
-    let user = Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
-
-    if (!user && email) {
-      // Link to an existing account that already owns this email.
-      rows = await sparkRequest(
-        `users?email=eq.${encodeURIComponent(email)}&select=*`,
-        { useServiceRole: true }
-      ).catch(() => []);
-      if (Array.isArray(rows) && rows.length > 0) {
-        user = rows[0];
-        await sparkRequest(`users?id=eq.${user.id}`, {
-          method: 'PATCH',
-          useServiceRole: true,
-          body: { apple_id: appleId }
-        }).catch(() => {});
-      }
-    }
-
-    if (!user) {
-      const nameSeed =
-        (fullName && (fullName.givenName || fullName.familyName)
-          ? `${fullName.givenName || ''}${fullName.familyName || ''}`
-          : null) ||
-        (email ? email.split('@')[0] : null) ||
-        `apple_${appleId.slice(-6)}`;
-
-      const username = await pickUniqueUsername(nameSeed, appleId);
-      const userId = `ap-${crypto.randomBytes(8).toString('hex')}`;
-
-      const newRows = await sparkRequest('users', {
-        method: 'POST',
-        useServiceRole: true,
-        body: {
-          user_id: userId,
-          username,
-          email,
-          apple_id: appleId,
-          password_hash: null,
-          password_salt: null,
-          created_at: new Date().toISOString()
-        }
-      });
-      user = Array.isArray(newRows) ? newRows[0] : newRows;
-    }
-
-    if (!user) {
-      return res.status(500).json({ error: 'Could not create account' });
-    }
-
-    const mapped = {
-      userId: user.user_id || user.id,
-      username: user.username,
-      email: user.email
-    };
-    const token = issueToken(mapped);
-    const session = createSession({ user: mapped, token });
-    setSessionCookie(res, session.id);
-
-    return res.status(200).json({
-      token,
-      username: mapped.username,
-      userId: mapped.userId
-    });
+    const account = await signInAppleUser(res, { appleId: payload.sub, email, fullName });
+    if (!account) return res.status(500).json({ error: 'Could not create account' });
+    return res.status(200).json(account);
   } catch (err) {
     console.error('[APPLE AUTH]', err.message);
     return res.status(500).json({ error: 'Apple Sign In failed' });
@@ -204,4 +204,6 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.verifyIdentityToken = verifyIdentityToken;
+module.exports.verifyWithApple = verifyWithApple;
+module.exports.signInAppleUser = signInAppleUser;
 module.exports.APPLE_ISSUER = APPLE_ISSUER;

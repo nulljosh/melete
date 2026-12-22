@@ -83,6 +83,7 @@ Each file is a handler. `functions/api/[[route]].js` maps the URL to it. Every r
 | `auth/password-reset.js` | `?action=forgot` sends the reset link. `?action=reset` sets the new password. |
 | `auth/verify-email.js` | Opened from the email link. Marks the account verified, then redirects. |
 | `auth/apple.js` | Verifies a Sign in with Apple identity token from the native apps. |
+| `auth/apple-web.js` | Sign in with Apple on the web: the redirect to Apple and its callback. Off until `APPLE_SERVICES_ID` is set. |
 | `auth/github.js` | Starts GitHub OAuth. |
 | `auth/github-callback.js` | Finishes GitHub OAuth. Runs on `melete.jaybulb.com`, which must stay up for older app builds. |
 | `auth/delete-account.js` | Deletes the signed-in account. |
