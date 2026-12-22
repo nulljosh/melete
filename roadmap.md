@@ -43,7 +43,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 ## Ingested 2026-11-29
 
 ## Ingested 2026-12-17
-- [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt?
+- [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt? No launch is recorded in this repo. The post is written in `launch/producthunt.md`; what is left is in `launch/checklist.md`, and Joshua has to submit it.
 
 ## Ingested 2026-12-19
 - [ ] (Note "Melete") Refresh app and promote.
