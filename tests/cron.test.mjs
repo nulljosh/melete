@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import worker, { hasToday } from '../worker/worker.js';
+import worker, { hasToday, postedWithin } from '../worker/worker.js';
 
 const env = { SPARK_DAEMON_SECRET: 's' };
 const call = () => worker.fetch(new Request('https://x/', { headers: { authorization: 'Bearer s' } }), env);
@@ -18,6 +18,21 @@ describe('daily idea cron', () => {
   it('posts once a day', async () => {
     site([{ author: { username: 'gemma' }, createdAt: new Date().toISOString() }]);
     expect((await call()).status).toBe(200);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('knows whether an idea went up within a gap', () => {
+    const now = new Date('2026-12-18T12:00:00Z');
+    const posted = [{ author: { username: 'gemma' }, createdAt: '2026-12-18T11:30:00Z' }];
+    expect(postedWithin(posted, 60, now)).toBe(true);
+    expect(postedWithin(posted, 20, now)).toBe(false);
+    expect(postedWithin([{ author: { username: 'josh' }, createdAt: '2026-12-18T11:30:00Z' }], 60, now)).toBe(false);
+  });
+
+  it('waits out IDEA_EVERY_MINUTES before the next idea', async () => {
+    site([{ author: { username: 'gemma' }, createdAt: new Date(Date.now() - 30 * 60000).toISOString() }]);
+    const res = await worker.fetch(new Request('https://x/', { headers: { authorization: 'Bearer s' } }), { ...env, IDEA_EVERY_MINUTES: '60' });
+    expect(res.status).toBe(200);
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 

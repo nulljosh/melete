@@ -27,6 +27,16 @@ export function hasToday(posts, now = new Date()) {
   return posts.some(p => (p.author?.username || p.author_username) === 'gemma' && String(p.created_at || p.createdAt).startsWith(day));
 }
 
+// Has an idea gone up in the last `minutes`? Used when IDEA_EVERY_MINUTES sets a gap other than a day.
+export function postedWithin(posts, minutes, now = new Date()) {
+  const since = now.getTime() - minutes * 60000;
+  return posts.some(p => (p.author?.username || p.author_username) === 'gemma' && Date.parse(p.created_at || p.createdAt) >= since);
+}
+
+// How often the feed gets a new idea. The cron sets how often this Worker wakes up;
+// IDEA_EVERY_MINUTES sets how long an idea stays the latest one. Unset means one a day.
+const DAY_MINUTES = 1440;
+
 // Throws when nothing was posted, so Cloudflare counts the run as failed. It used to log and return,
 // and the feed went quiet from 2026-12-02 without anyone noticing.
 async function run(env) {
@@ -34,7 +44,10 @@ async function run(env) {
   if (!secret) throw new Error('[cron] SPARK_DAEMON_SECRET not set');
 
   const feed = await (await fetch(SITE + '/api/posts')).json();
-  if (hasToday(Array.isArray(feed) ? feed : feed.posts || [])) return console.log('[cron] today already has its idea');
+  const posts = Array.isArray(feed) ? feed : feed.posts || [];
+  const every = Number(env.IDEA_EVERY_MINUTES) > 0 ? Number(env.IDEA_EVERY_MINUTES) : DAY_MINUTES;
+  const due = every === DAY_MINUTES ? !hasToday(posts) : !postedWithin(posts, every);
+  if (!due) return console.log(`[cron] an idea went up within the last ${every} minutes`);
 
   const gen = await post('/api/ai?type=generate', secret);
   console.log(`[cron] generate -> ${gen.status}`);

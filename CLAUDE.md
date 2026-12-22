@@ -79,6 +79,8 @@ value must match the one on the Pages project.
 
 To fire it by hand, POST `/` on the worker with the same bearer.
 
+The gap between ideas is one day. Set `IDEA_EVERY_MINUTES` on the worker to change it; the cron line in `worker/wrangler.jsonc` sets how often the worker wakes.
+
 Backlog: `SPARK_DAEMON_SECRET=... bash scripts/backfill-enrich.sh` enriches every
 post that has no spec yet. One-off, not scheduled.
 
