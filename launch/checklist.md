@@ -7,6 +7,6 @@
 - [ ] Paste `producthunt.md` tagline/description/first comment into the PH new-post form
 - [ ] Check the App Store name first: if the listing still says Thinkpond, say so in the post
 - [ ] Post `hn.md` to Hacker News as Show HN
-- [ ] Post `reddit.md` to r/SideProject and r/InternetIsBeautiful
+- [ ] Post `reddit/sideproject.md` to r/SideProject and `reddit/internetisbeautiful.md` to r/InternetIsBeautiful, on different days (see `reddit/checklist.md`)
 - [ ] Thread `x.md` on X once the PH post is live
 - [x] Once iOS clears review, update this kit's "in review" language to "live" and re-post the App Store link
