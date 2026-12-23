@@ -87,8 +87,8 @@ post that has no spec yet, all at once. The hourly cron does the same one post a
 
 | Platform | Dir | Bundle ID | Status |
 |---|---|---|---|
-| iOS | ios/ | com.heyitsmejosh.spark | 3.0 live. 3.1 waiting for review (submitted 2026-10-19, replaced 3.0.1) |
-| macOS | macos/ | com.heyitsmejosh.spark | 3.0 live. 3.1 waiting for review (submitted 2026-10-19) |
+| iOS | ios/ | com.heyitsmejosh.spark | 3.2 live. 3.3 not sent to Apple yet (checked in App Store Connect 2026-12-22) |
+| macOS | macos/ | com.heyitsmejosh.spark | 3.2 live (checked in App Store Connect 2026-12-22) |
 | watchOS | watchos/ | com.heyitsmejosh.spark.watchos | Bundled with iOS; no login UI (view-only without iOS pre-auth) |
 
 Build with `xcodegen generate` in each platform dir. Screenshots in `screenshots/`.
