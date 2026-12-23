@@ -1,5 +1,6 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { createRequire } from 'module';
+import { adapt } from '../functions/_adapter.js';
 // Still needed further down to scan api/ source files on disk (not for the
 // removed /tmp user store).
 import fs from 'fs';
@@ -172,6 +173,73 @@ describe('users table queries filter by the correct id column', () => {
       /users\?id=eq\.\$\{[^}]*userId/.test(fs.readFileSync(f, 'utf8'))
     );
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('Sign in with Apple on the web', () => {
+  const crypto = require('crypto');
+  const jwt = require('jsonwebtoken');
+  const auth = require('../api/auth');
+  const URL_ = 'https://melete.jaybulb.com/api/auth/apple-web';
+  const SERVICES_ID = 'test.services.id';
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const jwk = { ...publicKey.export({ format: 'jwk' }), kid: 'web-test' };
+  const idToken = (claims = {}) => jwt.sign(
+    { iss: 'https://appleid.apple.com', aud: SERVICES_ID, sub: 'apple-sub-1', nonce: 'n1', ...claims },
+    privateKey.export({ type: 'pkcs8', format: 'pem' }),
+    { algorithm: 'RS256', keyid: 'web-test', expiresIn: 600 }
+  );
+  const get = (url = URL_) => adapt(auth, { request: new Request(url), env: {} });
+  const callback = (fields, cookie = 'apple_nonce=n1') => adapt(auth, {
+    request: new Request(URL_, { method: 'POST', headers: { cookie }, body: new URLSearchParams(fields) }),
+    env: {}
+  });
+  let savedKey;
+
+  beforeEach(() => {
+    savedKey = process.env.SPARK_SERVICE_KEY;
+    process.env.SPARK_SERVICE_KEY = 'svc';
+    process.env.APPLE_SERVICES_ID = SERVICES_ID;
+    vi.stubGlobal('fetch', vi.fn(async (url) => Response.json(
+      String(url).includes('appleid.apple.com') ? { keys: [jwk] } : [{ id: 1, user_id: 'ap-1', username: 'muse' }]
+    )));
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete process.env.APPLE_SERVICES_ID;
+    if (savedKey === undefined) delete process.env.SPARK_SERVICE_KEY;
+    else process.env.SPARK_SERVICE_KEY = savedKey;
+  });
+
+  it('is off without a Services ID', async () => {
+    delete process.env.APPLE_SERVICES_ID;
+    expect(await (await get(`${URL_}?status=1`)).json()).toEqual({ enabled: false });
+    expect((await get()).status).toBe(501);
+  });
+
+  it('redirects to Apple with the nonce it put in the cookie', async () => {
+    const res = await get();
+    expect(res.status).toBe(302);
+    const to = new URL(res.headers.get('location'));
+    expect(to.origin).toBe('https://appleid.apple.com');
+    expect(to.searchParams.get('client_id')).toBe(SERVICES_ID);
+    expect(to.searchParams.get('redirect_uri')).toBe(URL_);
+    expect(res.headers.get('set-cookie')).toContain(`apple_nonce=${to.searchParams.get('nonce')};`);
+  });
+
+  it('signs in with a good token', async () => {
+    const res = await callback({ id_token: idToken() });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toContain('muse');
+    expect(res.headers.getSetCookie().some((c) => c.startsWith('spark_session='))).toBe(true);
+  });
+
+  it('refuses another browser, another app and a cancelled sign-in', async () => {
+    const reason = async (res) => new URL(res.headers.get('location')).searchParams.get('auth_error');
+    expect(await reason(await callback({ id_token: idToken() }, 'apple_nonce=other'))).toBe('apple_expired');
+    expect(await reason(await callback({ id_token: idToken() }, 'x=1'))).toBe('apple_expired');
+    expect(await reason(await callback({ id_token: idToken({ aud: 'someone.else' }) }))).toBe('apple_error');
+    expect(await reason(await callback({ error: 'user_cancelled_authorize' }))).toBe('apple_denied');
   });
 });
 

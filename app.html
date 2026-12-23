@@ -244,6 +244,7 @@
                     <h2 style="margin-bottom:20px">Login</h2>
                     <div id="loginError" class="error"></div>
                     <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:#24292e;color:#fff;text-decoration:none;margin-bottom:12px">Sign in with GitHub</a>
+                    <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:#000;color:#fff;text-decoration:none;margin-bottom:12px">Sign in with Apple</a>
                     <div style="text-align:center;color:var(--text3);font-size:13px;margin-bottom:12px">or</div>
                     <input type="text" id="loginUsername" placeholder="Username">
                     <input type="password" id="loginPassword" placeholder="Password">
@@ -265,6 +266,7 @@
                 <div id="registerError" class="error"></div>
                 <div id="registerSuccess" class="success"></div>
                 <a href="/api/auth/github" class="btn" style="display:block;text-align:center;background:#24292e;color:#fff;text-decoration:none;margin-bottom:12px">Sign up with GitHub</a>
+                <a href="/api/auth/apple-web" class="btn apple-btn" style="display:none;text-align:center;background:#000;color:#fff;text-decoration:none;margin-bottom:12px">Sign up with Apple</a>
                 <div style="text-align:center;color:var(--text3);font-size:13px;margin-bottom:12px">or</div>
                 <input type="text" id="registerUsername" placeholder="Username">
                 <input type="email" id="registerEmail" placeholder="Email (optional)">
@@ -443,6 +445,10 @@
         function showAuthModal(tab = 'login') {
             document.getElementById('authModal').classList.add('show');
             switchAuthTab(tab);
+            // The Apple buttons stay hidden until the server has a Services ID.
+            fetch(`${API_BASE}/api/auth/apple-web?status=1`).then(r => r.json()).then(d => {
+                if (d.enabled) document.querySelectorAll('.apple-btn').forEach(b => { b.style.display = 'block'; });
+            }).catch(() => {});
         }
         function closeAuthModal() {
             document.getElementById('authModal').classList.remove('show');
@@ -1085,7 +1091,7 @@
             }
             if (authErr) {
                 history.replaceState({}, '', '/');
-                alert('GitHub sign-in failed (' + authErr + ')');
+                alert((authErr.startsWith('apple_') ? 'Apple' : 'GitHub') + ' sign-in failed (' + authErr + ')');
             }
         })();
 

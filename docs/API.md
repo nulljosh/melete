@@ -83,6 +83,10 @@ Body: `token`, `password`. Sets the new password. Limited to 10 a minute per IP.
 
 Body: `identityToken`, plus optional `fullName` and `email`. Verifies a Sign in with Apple token from the native apps. Returns `{ token, username, userId }`, the same shape as login. The token's audience must match the app's bundle ID.
 
+### `GET /api/auth/apple-web`
+
+Redirects to Apple to sign in on the web. Apple sends the user back with a `POST` to the same address. Returns `501` if `APPLE_SERVICES_ID` is not set. With `?status=1` it returns `{ enabled }` instead.
+
 ### `GET /api/auth/github`
 
 Redirects to GitHub to start OAuth. Returns `501` if `GITHUB_CLIENT_ID` is not set.

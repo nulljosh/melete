@@ -25,6 +25,9 @@ APPLE_CLIENT_ID = "com.heyitsmejosh.spark"
 #           GEMMA_KEY, SPARK_DAEMON_SECRET
 # APPLE_CLIENT_ID is NOT optional while the apps ship a Sign in with Apple button;
 # it lives in [vars] above.
+# Sign in with Apple on the web is off until APPLE_SERVICES_ID is added to [vars] (not a secret).
+# In Apple's developer portal, make a Services ID grouped with com.heyitsmejosh.spark, domain
+# melete.jaybulb.com, return URL https://melete.jaybulb.com/api/auth/apple-web.
 
 [ai]
 binding = "AI"

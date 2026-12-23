@@ -14,7 +14,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Sign in with Apple has never had a real round trip on a physical device. Needs a phone in hand.
 - [ ] Confirm a password-reset email lands in a real inbox. `/api/health/mail` says the Resend key is alive, not that mail arrives.
 - [ ] GitHub and Google sign-in on iOS, plus forgot-password on iOS. Code is done on the web. Blocked on the Google OAuth client.
-- [ ] Sign in with Apple on the web. Native only today. Needs a Services ID.
+- [ ] Sign in with Apple on the web. Code is done; the button stays hidden until `APPLE_SERVICES_ID` is set. Needs a Services ID (steps in `wrangler.toml`).
 
 ## Cleanup
 - [ ] Two probe accounts from August: `probe1786367989`, `probe1786367990b`. Needs Joshua's yes before deleting.
@@ -43,7 +43,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 ## Ingested 2026-11-29
 
 ## Ingested 2026-12-17
-- [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt?
+- [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt? Repo shows no PH post: the PH steps in `launch/checklist.md` (launch day, hunter, gallery retake, PH post) are all unticked. Live PH status not checked. Gallery shots are stale (old blue design, `02-feed.jpg` says Spark), so retake them first.
 
 ## Ingested 2026-12-19
 - [ ] (Note "Melete") Refresh app and promote.
