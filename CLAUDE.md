@@ -58,7 +58,7 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 - worker/worker.js (cron trigger only -- calls the API above, holds no logic)
 - sw.js
 
-`index.html` has the `apple-itunes-app` tag (app ID 6785162492). Safari's banner prints the App Store name, which is Melete Ideas on iPhone and Mac 3.2 (live, checked in App Store Connect 2026-12-22).
+No `apple-itunes-app` tag on purpose: Safari's banner prints the App Store name, still Thinkpond. Put it back when the store says Melete.
 
 ## Content engine
 
