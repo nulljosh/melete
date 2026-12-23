@@ -72,8 +72,8 @@ binding, the same way nimble does.
   signed-in user token.
 
 Cloudflare Pages cannot hold a cron trigger, so the schedule lives in a sidecar Worker (`worker/`) that does nothing but call
-those two endpoints. It runs every hour: the daily idea at 09:00 UTC (second chances
-at 12:00 and 15:00), and in every other run a brief for one post that has none. Deploy it
+those two endpoints. It runs every hour: one new idea at 09:00, 12:00, 15:00, 18:00
+and 21:00 UTC, and in every other run a brief for one post that has none. Deploy it
 with `npx wrangler deploy --config worker/wrangler.jsonc`, and set its secret with
 `npx wrangler secret put SPARK_DAEMON_SECRET --config worker/wrangler.jsonc` -- the
 value must match the one on the Pages project.

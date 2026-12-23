@@ -4,7 +4,7 @@
 
 Drop an idea in. Watch it ripple.
 
-A feed of ideas that people post, vote on and argue about. Every morning a new one shows up on its own, with a build spec and a plan already written.
+A feed of ideas that people post, vote on and argue about. New ones show up on their own every day, with a build spec and a plan already written.
 
 **[melete.jaybulb.com →](https://melete.jaybulb.com)**
 
@@ -14,7 +14,7 @@ A feed of ideas that people post, vote on and argue about. Every morning a new o
 - Post your own idea. Sign in to post, vote and comment
 - Upvote or downvote. The good ideas rise
 - Comment threads on every idea, and a Markdown export of each one
-- A new AI idea every morning at 09:00 UTC. A judge throws out the generic ones before they post
+- Five simple AI ideas a day, every three hours from 09:00 to 21:00 UTC. A judge throws out the generic ones before they post
 - A build spec and a step-by-step plan for every idea, written on Cloudflare Workers AI
 - App Store matches in each brief: the closest apps already out there
 - Idea Bases: clusters of ideas around one topic
@@ -29,7 +29,7 @@ npm install
 npm run dev        # build, then serve dist/ with wrangler
 npm test           # vitest
 npm run deploy     # build, then deploy dist/ to the sparkjar Pages project
-npx wrangler deploy --config worker/wrangler.jsonc   # the daily cron Worker
+npx wrangler deploy --config worker/wrangler.jsonc   # the cron Worker
 ```
 
 The Pages project still has the old name, `sparkjar`. The native apps are generated with `xcodegen generate` from each platform folder.

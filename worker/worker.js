@@ -1,4 +1,4 @@
-// Hourly trigger for the Sparkjar idea feed: one new idea a day, and a build
+// Hourly trigger for the Sparkjar idea feed: five new ideas a day, and a build
 // brief for one older idea in every other hour.
 //
 // ponytail: no AI logic lives here. The generator and enricher are already in
@@ -22,14 +22,15 @@ async function post(path, secret, body) {
   return { status: res.status, json, text };
 }
 
-// Is today's idea (UTC) already in the feed? The later runs are second chances, not extra ideas.
+// Does the feed already have an idea from today (UTC)? Keeps a run by hand from adding an extra one.
 export function hasToday(posts, now = new Date()) {
   const day = now.toISOString().slice(0, 10);
   return posts.some(p => (p.author?.username || p.author_username) === 'gemma' && String(p.created_at || p.createdAt).startsWith(day));
 }
 
-// UTC hours that may write the daily idea. Every other hour only works through the backlog.
-const IDEA_HOURS = [9, 12, 15];
+// UTC hours that each write one new idea. Every other hour only works through the backlog.
+// Add hours for more ideas; one a minute would bury what people post and use up the AI quota.
+const IDEA_HOURS = [9, 12, 15, 18, 21];
 
 // Write the build brief for one older idea that has none. Picked at random, so one post the model
 // keeps failing on cannot block the rest. seed-* is the offline fallback list, not real rows.
@@ -44,13 +45,14 @@ async function briefOne(posts, secret) {
 
 // Throws when nothing was posted, so Cloudflare counts the run as failed. It used to log and return,
 // and the feed went quiet from 2026-12-02 without anyone noticing.
-async function run(env, mayPost = true) {
+// `write` is set by the schedule; a run by hand leaves it out and writes only if today has no idea.
+async function run(env, write) {
   const secret = env.SPARK_DAEMON_SECRET;
   if (!secret) throw new Error('[cron] SPARK_DAEMON_SECRET not set');
 
   const feed = await (await fetch(SITE + '/api/posts')).json();
   const posts = Array.isArray(feed) ? feed : feed.posts || [];
-  if (!mayPost || hasToday(posts)) return briefOne(posts, secret);
+  if (!(write ?? !hasToday(posts))) return briefOne(posts, secret);
 
   const gen = await post('/api/ai?type=generate', secret);
   console.log(`[cron] generate -> ${gen.status}`);

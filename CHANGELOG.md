@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Five new ideas a day instead of one, every three hours from 09:00 to 21:00 UTC, each with its build brief. The writer is told to keep them stupid simple: one screen, one job, small enough to build in a weekend.
+
 - The daily idea now learns from votes. The writer sees up to five of its own past ideas that people voted up, and is told to match what makes them useful without copying them.
 
 - Web: the What's New popup and the last welcome slide describe Melete as it is now. They still showed the old lily pad icon and a way to claim ideas that the app does not have. Someone who has just seen the welcome slides no longer gets the popup as well.
