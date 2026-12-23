@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # One-off: enrich every post that never got a spec/plan.
 #
-# The daily cron only enriches the idea it just generated, so the backlog that
-# accumulated while the feed was dead needs one manual pass. Not scheduled.
+# The hourly cron works through the same backlog one post at a time. This does
+# it all in one manual pass. Not scheduled.
 #
 # Usage: SPARK_DAEMON_SECRET=... bash scripts/backfill-enrich.sh
 set -euo pipefail
