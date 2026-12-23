@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -135,6 +135,54 @@ describe('generate judge', () => {
   });
 });
 
+describe('generate learns from votes', () => {
+  let prompts, top, draft;
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.SPARK_SERVICE_KEY;
+  beforeEach(() => {
+    process.env.SPARK_DAEMON_SECRET = 'test-secret';
+    process.env.SPARK_SERVICE_KEY = 'svc';
+    prompts = [];
+    draft = 'Hive weight log by voice';
+    top = () => Response.json([
+      { title: 'Swap finder for night nurses', content: 'Swaps happen by text.', score: 4 },
+      { title: 'Nobody liked this one', content: 'Meh.', score: 0 }
+    ]);
+    globalThis.__env = { AI: { run: async (_, { messages }) => {
+      prompts.push(messages[0].content);
+      return { response: messages[0].content.startsWith('You review') ? '{"specific": true}' : JSON.stringify({ title: draft, content: 'Pain. Fix.' }) };
+    } } };
+    globalThis.fetch = async (url, o = {}) => {
+      if (o.method === 'POST') return Response.json([{ id: 'post-1' }]);
+      return String(url).includes('order=score.desc') ? top() : Response.json([{ title: 'Recycling guide for local bins' }]);
+    };
+  });
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    delete globalThis.__env;
+    if (realKey === undefined) delete process.env.SPARK_SERVICE_KEY; else process.env.SPARK_SERVICE_KEY = realKey;
+  });
+  const generate = async () => {
+    const { res, state } = mkRes();
+    await ai({ ...mkReq('Bearer test-secret'), query: { type: 'generate' } }, res);
+    return state;
+  };
+
+  it('shows the writer the ideas people voted up, and only those', async () => {
+    expect((await generate()).status).toBe(201);
+    expect(prompts[0]).toContain('- Swap finder for night nurses: Swaps happen by text.');
+    expect(prompts[0]).not.toContain('Nobody liked this one');
+  });
+  it('will not post a copy of a liked idea', async () => {
+    draft = 'Swap finder for night nurses';
+    expect((await generate()).status).toBe(422);
+  });
+  it('still posts when the votes cannot be read', async () => {
+    top = () => Response.json({ error: 'down' }, { status: 500 });
+    expect((await generate()).status).toBe(201);
+    expect(prompts[0]).not.toContain('voted these up');
+  });
+});
 
 describe('daily seeds from the X bookmarks', () => {
   const { SEEDS, seedFor } = require('../api/_lib/seeds.js');

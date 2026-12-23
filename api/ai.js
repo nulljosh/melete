@@ -106,6 +106,17 @@ async function handleGenerate(req, res) {
   const titles = (Array.isArray(recent) ? recent : []).map(r => r.title);
   const recentTitles = titles.map(t => '- ' + t).join('\n');
 
+  // Learn from this board's own votes. Only gemma's ideas: text other people wrote stays out of
+  // the examples. Votes are a nudge, so a failed lookup must not cost the day its idea.
+  const top = await sparkRequest('posts?author_username=eq.gemma&select=title,content,score&order=score.desc&limit=5')
+    .catch(err => { console.error('[AI] Top ideas lookup failed:', err.message); return []; });
+  const liked = (Array.isArray(top) ? top : []).filter(r => r.score > 0);
+  const likedText = liked.length
+    ? `Readers voted these up. Learn what makes them useful, but pick a different subject, group and wording:\n` +
+      liked.map(r => `- ${r.title}: ${String(r.content).split('\n')[0].slice(0, 300)}`).join('\n') + '\n'
+    : '';
+  const taken = [...new Set([...titles, ...liked.map(r => r.title)])];
+
   // The model copies the shape of whatever it is shown ("Shared X tracker for
   // roommates", five days running), so a rejected draft gets another try in a
   // fresh category. Three misses post nothing: a quiet day beats a repeat.
@@ -125,11 +136,12 @@ async function handleGenerate(req, res) {
       `Find one specific, annoying job they do by hand today that software could kill. Not a generic tracker, list, calendar, splitter or "shared X". No apps for roommates or families.\n` +
       `Title: under 8 words, names the thing, no colon.\n` +
       `Content: two sentences, under 45 words total. First says the pain, second says what the app does. Plain words, no hype.\n` +
+      likedText +
       `Already posted, do not repeat:\n${recentTitles}\n\n` +
       `Reply with ONLY JSON: {"title": "...", "content": "..."}`
     );
     idea = parseJsonish(text);
-    if (idea && idea.title && idea.content && !tooSimilar(idea.title, titles)) {
+    if (idea && idea.title && idea.content && !tooSimilar(idea.title, taken)) {
       const verdict = await judgeIdea(idea);
       if (verdict.ok) break;
       idea = { generic: idea.title + ' (' + verdict.reason + ')' };
