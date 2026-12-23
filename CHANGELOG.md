@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Web: the What's New popup and the last welcome slide describe Melete as it is now. They still showed the old lily pad icon and a way to claim ideas that the app does not have. Someone who has just seen the welcome slides no longer gets the popup as well.
+
 - The content engine runs every hour instead of three times a day. Still one new idea each morning; the other hours write the build brief for one older idea that has none.
 
 - Thinkpond is now Melete, named for the Muse of thought. New icon (a Greek oil lamp, lit), new landing at melete.jaybulb.com in the Themis style: a deep laurel field, a traced 19th-century engraving of a Muse in thought, a serif headline and an engraved wordmark in the footer. thinkpond. and hikko.jaybulb.com keep serving. The Mac profile is a grouped settings form, the Mac detail pane no longer runs off the window, and the YC strip is gone from Brainstorm on iOS and Mac.
