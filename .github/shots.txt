@@ -1,0 +1,3 @@
+01-feed|UITEST_TAB=0|UITEST_SNAPSHOT -daily_idea NO|15
+02-create|UITEST_TAB=1|UITEST_SNAPSHOT -daily_idea NO|8
+03-profile|UITEST_TAB=2|UITEST_SNAPSHOT -daily_idea NO|8
