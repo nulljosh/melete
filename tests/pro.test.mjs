@@ -79,6 +79,18 @@ describe('brainstorms a day', () => {
     plan = null; made = 5;
     expect((await brainstorm()).status).toBe(201);
   });
+  it('shows the writer the ideas people voted up, and still works when votes cannot be read', async () => {
+    const prompts = [], write = globalThis.__env.AI.run, api = globalThis.fetch;
+    globalThis.__env.AI.run = async (model, o) => { prompts.push(o.messages[0].content); return write(model, o); };
+    let top = () => Response.json([{ title: 'Hive log by voice', content: 'Gloves are sticky.', score: 3 }, { title: 'Nobody liked this one', content: 'Meh.', score: 0 }]);
+    globalThis.fetch = async (url, o) => String(url).includes('order=score.desc') ? top() : api(url, o);
+    expect((await brainstorm()).status).toBe(201);
+    expect(prompts[0]).toContain('- Hive log by voice: Gloves are sticky.');
+    expect(prompts[0]).not.toContain('Nobody liked this one');
+    top = () => Response.json({ error: 'down' }, { status: 500 });
+    expect((await brainstorm()).status).toBe(201);
+    expect(prompts[1]).not.toContain('voted these up');
+  });
 });
 
 describe('deleting an account', () => {
