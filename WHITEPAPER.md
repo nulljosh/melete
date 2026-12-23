@@ -48,8 +48,8 @@ The web offers Pro through Stripe at $1.99 a month or $14.99 a year, 3 days free
 | Platform | Version | Status |
 |---|---|---|
 | Web | 3.1 | Live on Cloudflare Pages |
-| iPhone | 3.2 | 3.2 live on the App Store. 3.3 not sent yet |
-| Mac | 3.2 | 3.2 live on the Mac App Store |
+| iPhone | 3.1 | 3.0 live on the App Store. 3.1 in review |
+| Mac | 3.1 | 3.0 live on the Mac App Store. 3.1 in review |
 | Apple Watch | 2.2.0 | Ships inside the iPhone app |
 
 ## License
