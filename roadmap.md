@@ -38,7 +38,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Turn on five simple ideas a day. The code is in; deploy the cron with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-18
-- [ ] Thinkpond/Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea learns from the board's votes; a model of our own is still open). The store name is tracked above. Macheon is not in this repo. The hourly cron is in the code; deploy it with `npx wrangler deploy --config worker/wrangler.jsonc`.
+- [ ] Thinkpond/Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). The store name is tracked above. Macheon is not in this repo. The hourly cron is in the code; deploy it with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-29
 
@@ -46,4 +46,4 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] (Note "Melete") Has hardly been touched. Is it on Product Hunt? Repo shows no PH post: the PH steps in `launch/checklist.md` (launch day, hunter, gallery retake, PH post) are all unticked. Live PH status not checked. Gallery shots are stale (old blue design, `02-feed.jpg` says Spark), so retake them first.
 
 ## Ingested 2026-12-19
-- [ ] (Note "Melete") Refresh app and promote.
+- [ ] (Note "Melete") Refresh app and promote. Store check 2026-12-23: iOS 3.2 is live and 3.3 has not been sent yet; Mac 3.2 is live. Still open: the promotion steps (Product Hunt post, gallery retake, see 2026-12-17), which are the owner's call.

@@ -94,6 +94,20 @@ const GEN_ANGLES = ['night-shift nurses', 'wedding photographers', 'small landlo
   'municipal clerks', 'tattoo artists', 'marine mechanics', 'youth soccer leagues',
   'podcast editors', 'museum registrars', 'solar installers', 'wildland firefighters'];
 
+// Learn from this board's own votes. Only gemma's ideas: text other people wrote stays out of
+// the examples. Votes are a nudge, so a failed lookup must not cost anyone an idea.
+async function likedIdeas() {
+  const top = await sparkRequest('posts?author_username=eq.gemma&select=title,content,score&order=score.desc&limit=5')
+    .catch(err => { console.error('[AI] Top ideas lookup failed:', err.message); return []; });
+  return (Array.isArray(top) ? top : []).filter(r => r.score > 0);
+}
+
+function likedPrompt(liked, but) {
+  if (!liked.length) return '';
+  return `Readers voted these up. Learn what makes them useful, but ${but}:\n` +
+    liked.map(r => `- ${r.title}: ${String(r.content).split('\n')[0].slice(0, 300)}`).join('\n') + '\n';
+}
+
 async function handleGenerate(req, res) {
   // Vercel strips inbound x-vercel-* headers, so this only passes for real cron
   // invocations. Manual trigger: daemon secret as bearer.
@@ -106,15 +120,8 @@ async function handleGenerate(req, res) {
   const titles = (Array.isArray(recent) ? recent : []).map(r => r.title);
   const recentTitles = titles.map(t => '- ' + t).join('\n');
 
-  // Learn from this board's own votes. Only gemma's ideas: text other people wrote stays out of
-  // the examples. Votes are a nudge, so a failed lookup must not cost the day its idea.
-  const top = await sparkRequest('posts?author_username=eq.gemma&select=title,content,score&order=score.desc&limit=5')
-    .catch(err => { console.error('[AI] Top ideas lookup failed:', err.message); return []; });
-  const liked = (Array.isArray(top) ? top : []).filter(r => r.score > 0);
-  const likedText = liked.length
-    ? `Readers voted these up. Learn what makes them useful, but pick a different subject, group and wording:\n` +
-      liked.map(r => `- ${r.title}: ${String(r.content).split('\n')[0].slice(0, 300)}`).join('\n') + '\n'
-    : '';
+  const liked = await likedIdeas();
+  const likedText = likedPrompt(liked, 'pick a different subject, group and wording');
   const taken = [...new Set([...titles, ...liked.map(r => r.title)])];
 
   // The model copies the shape of whatever it is shown ("Shared X tracker for
@@ -268,10 +275,12 @@ async function handleIdeaBase(req, res) {
 
     // The daemon that used to fill a queued topic is gone, so write the ideas now:
     // three in one call, posted as gemma, and the base links them.
+    const liked = await likedIdeas();
     const text = await callGemma(
       `Topic: ${topic}\n${description ? `Context: ${String(description).slice(0, 500)}\n` : ''}` +
       `Invent three different software ideas on this topic. Each starts from a specific group of people and one annoying job they do by hand today. Not a generic tracker, list, calendar or "shared X".\n` +
       `Title under 8 words, no colon. Content two sentences, under 45 words: the pain, then what the app does. Plain words, no hype.\n` +
+      likedPrompt(liked, 'stay on the topic above and do not repeat them') +
       `Reply with ONLY JSON: {"ideas": [{"title": "...", "content": "..."}]}`,
       2000
     );
