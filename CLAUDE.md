@@ -58,7 +58,7 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 - worker/worker.js (cron trigger only -- calls the API above, holds no logic)
 - sw.js
 
-The app is Melete; its App Store name is Melete Ideas. There is no `apple-itunes-app` tag yet: it was left out while the store still used the old name, so it can go back now.
+The app is Melete; its App Store name will be Melete Ideas, which goes out with the next version. The live listing still says Thinkpond (checked 2026-12-24). No `apple-itunes-app` tag until then: Safari's banner prints the store name.
 
 ## Content engine
 

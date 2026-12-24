@@ -4,7 +4,7 @@ How Melete makes money. The company plan is `REVENUE.md` in the Code root; the l
 
 ## Price and rail
 
-Free on iPhone and Mac (ASC 6785162492, store name Melete Ideas) and free on the web. Pro on the web is $1.99 a month or $14.99 a year, 3 days free (2026-12-18; it replaced a $1 one-time unlock nobody bought). It uses the shared billing at api.jaybulb.com (`api/_lib/pro.js`). Accounts made before that day have Pro free. The apps sell the same Pro through the App Store from 3.3. Before submitting 3.3, give App Review a demo account made after 2026-12-18 19:33 UTC: older ones have Pro free, so the reviewer would never see the plans.
+Free on iPhone and Mac (ASC 6785162492, store name Thinkpond, Melete Ideas from the next version) and free on the web. Pro on the web is $1.99 a month or $14.99 a year, 3 days free (2026-12-18; it replaced a $1 one-time unlock nobody bought). It uses the shared billing at api.jaybulb.com (`api/_lib/pro.js`). Accounts made before that day have Pro free. The apps sell the same Pro through the App Store from 3.3. Before submitting 3.3, give App Review a demo account made after 2026-12-18 19:33 UTC: older ones have Pro free, so the reviewer would never see the plans.
 
 ## What is actually sold
 
@@ -21,7 +21,7 @@ Workers AI runs through `api/ai.js`. A cron Worker asks for five scheduled ideas
 ## Where we are
 
 - 2026-09-06: the Stripe unlock went live on the web.
-- 2026-10-19: renamed to Melete. The store listing now says Melete Ideas.
+- 2026-10-19: renamed to Melete. The store listing still says Thinkpond; Melete Ideas goes out with the next version.
 - 2026-10-19: version 3.1 was submitted for iOS and macOS (repo notes).
 - Revenue: no verified number (the App Store Connect key cannot read sales yet).
 

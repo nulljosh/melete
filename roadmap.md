@@ -21,7 +21,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 
 ## Toward 4.0
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
-- [ ] Store listing: check that the live icon and screenshots show the lamp and the Melete name. The name is settled: Melete in the app, Melete Ideas in the store (Apple refused plain "Melete").
+- [ ] Store listing: check that the live icon and screenshots show the lamp and the Melete name. The name is settled: Melete in the app, Melete Ideas in the store from the next version (Apple refused plain "Melete"; the live listing still says Thinkpond).
 
 
 ## Ingested 2026-10-26
