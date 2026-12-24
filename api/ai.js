@@ -241,6 +241,39 @@ async function handleEnrich(req, res) {
   return res.status(405).json({ error: 'Method not allowed' });
 }
 
+// --- build (write a one-page working version of an idea) ---
+
+// Nothing is stored: the page goes back to the person who asked. It is model output built from text
+// strangers wrote, so a client must only ever show it in a sandboxed frame.
+async function handleBuild(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  const user = parseToken(req.headers.authorization, req.headers.cookie);
+  if (!user) return res.status(401).json({ error: 'Authentication required' });
+
+  const { id } = req.body || {};
+  if (!id) return res.status(400).json({ error: 'id required' });
+  if (!checkRateLimit('build:' + getIp(req), 2, 60_000)) {
+    return res.status(429).json({ error: 'Too many requests' });
+  }
+
+  const rows = await sparkRequest(`posts?id=eq.${encodeURIComponent(id)}&select=title,content,enrichment_spec`);
+  if (!Array.isArray(rows) || !rows.length) return res.status(404).json({ error: 'Post not found' });
+  const p = rows[0];
+  const text = await callGemma(
+    `Build this idea as one small working web page.\n` +
+    `Idea: "${p.title}"\n${p.content}\n${p.enrichment_spec ? `Spec:\n${p.enrichment_spec}\n` : ''}\n` +
+    `Keep it stupid simple: one screen, one job, and it must really work when tapped. Start with a little sample data.\n` +
+    `One HTML file with its CSS and JavaScript inside. No libraries, links, images, network calls, form tags, pop-ups, cookies or localStorage; keep data in memory.\n` +
+    `White background, cool greys, dark text, fits a phone. Plain English, no emojis, no em dashes.\n` +
+    `Reply with ONLY the HTML, from <!doctype html> to </html>.`,
+    6000, 0.4
+  );
+  // A page cut off at the token limit has no closing tag, and half a script does nothing.
+  const page = text.match(/<(?:!doctype html|html)[\s\S]*<\/html>/i);
+  if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
+  return res.status(200).json({ html: page[0] });
+}
+
 // --- idea-base ---
 
 async function handleIdeaBase(req, res) {
@@ -423,11 +456,12 @@ module.exports = async function handler(req, res) {
   try {
     const type = req.query && req.query.type;
     if (type === 'enrich') return await handleEnrich(req, res);
+    if (type === 'build') return await handleBuild(req, res);
     if (type === 'idea-base') return await handleIdeaBase(req, res);
     if (type === 'notes') return await handleNotes(req, res);
     if (type === 'rfs') return await handleRfs(req, res);
     if (type === 'generate') return await handleGenerate(req, res);
-    return res.status(400).json({ error: 'type required: enrich | idea-base | notes | rfs | generate' });
+    return res.status(400).json({ error: 'type required: enrich | build | idea-base | notes | rfs | generate' });
   } catch (err) {
     console.error('[AI]', err.message);
     return res.status(500).json({ error: 'Internal server error' });

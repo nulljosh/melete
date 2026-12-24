@@ -133,6 +133,10 @@ A draft that the judge calls generic, or that repeats a recent title, is not pos
 
 Body: `{ "id": "..." }`. Writes the spec and the build plan for that idea. Accepts the daemon bearer token or a signed-in user's token. Returns `422` if the model's answer cannot be read.
 
+### `POST /api/ai?type=build`: auth
+
+Body: `{ "id": "..." }`. Writes a small working version of that idea as one web page. Returns `{ html }`. Nothing is saved. Show the page only in a sandboxed frame without `allow-same-origin`. Limited to 2 a minute per IP. Returns `422` if the model did not finish the page.
+
 ### `GET /api/ai?type=idea-base`
 
 Public. Returns `{ ideaBases }`, the newest 50 by default. Use `offset` to page.

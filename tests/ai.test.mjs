@@ -188,6 +188,56 @@ describe('generate learns from votes', () => {
   });
 });
 
+describe('build writes a working page for an idea', () => {
+  const { issueToken } = require('../api/_lib/store.js');
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.SPARK_SERVICE_KEY;
+  let reply, rows, prompt, ip = 0;
+  beforeEach(() => {
+    process.env.SPARK_SERVICE_KEY = 'svc';
+    rows = [{ title: 'Hive log', content: 'Pain. Fix.', enrichment_spec: '- One big button' }];
+    reply = 'Here you go:\n```html\n<!doctype html><html><body>Hive</body></html>\n```';
+    globalThis.__env = { AI: { run: async (_, { messages }) => { prompt = messages[0].content; return { response: reply }; } } };
+    globalThis.fetch = async () => Response.json(rows);
+  });
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    delete globalThis.__env;
+    if (realKey === undefined) delete process.env.SPARK_SERVICE_KEY; else process.env.SPARK_SERVICE_KEY = realKey;
+  });
+  const build = async (from = 'ip-' + ip++, signedIn = true) => {
+    const { res, state } = mkRes();
+    const headers = { 'x-forwarded-for': from };
+    if (signedIn) headers.authorization = 'Bearer ' + issueToken({ username: 'ana', userId: 'user-ana' });
+    await ai({ method: 'POST', headers, query: { type: 'build' }, body: { id: 'post-1' } }, res);
+    return state;
+  };
+
+  it('returns only the page, built from the idea and its spec', async () => {
+    const state = await build();
+    expect(state.status).toBe(200);
+    expect(state.body.html).toBe('<!doctype html><html><body>Hive</body></html>');
+    expect(prompt).toContain('Hive log');
+    expect(prompt).toContain('One big button');
+  });
+  it('needs a signed-in person', async () => {
+    expect((await build(undefined, false)).status).toBe(401);
+  });
+  it('refuses a page that was cut off', async () => {
+    reply = '<!doctype html><html><body><script>let a =';
+    expect((await build()).status).toBe(422);
+  });
+  it('says so when the idea is gone', async () => {
+    rows = [];
+    expect((await build()).status).toBe(404);
+  });
+  it('stops at two a minute', async () => {
+    await build('busy');
+    await build('busy');
+    expect((await build('busy')).status).toBe(429);
+  });
+});
+
 describe('daily seeds from the X bookmarks', () => {
   const { SEEDS, seedFor } = require('../api/_lib/seeds.js');
   it('hands out one seed per day in order, then none', () => {
