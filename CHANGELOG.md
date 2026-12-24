@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Brainstorms learn from votes too, the same way the daily idea does.
+
 - The daily idea now learns from votes. The writer sees up to five of its own past ideas that people voted up, and is told to match what makes them useful without copying them.
 
 - Web: the What's New popup and the last welcome slide describe Melete as it is now. They still showed the old lily pad icon and a way to claim ideas that the app does not have. Someone who has just seen the welcome slides no longer gets the popup as well.
