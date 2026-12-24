@@ -21,7 +21,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 
 ## Toward 4.0
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
-- [ ] 3.2 store listing: rename the App Store name to Melete (free on iOS and Mac as of 2026-10-19), new icon build, new screenshots with the lamp and the Melete name. (blocked: Joshua picks a name, 2026-11-01) Apple now refuses "Melete" ("already being used", probed on the 3.2 draft 2026-11-01). Free: Cogitation, Afflatus, Excogitate, Lucubrate. Taken: Mneme Aoede Noesis Inkling Reverie Ponder Ruminate Cogitate Musing Mull Germinate Brood Daydream Ideation Rumination Ideate Incubate Hunch Inspiro Pensive Pensieve Notion. iOS and Mac 3.2 drafts exist; listing name restored to Thinkpond.
+- [ ] Store listing: check that the live icon and screenshots show the lamp and the Melete name. The name is settled: Melete in the app, Melete Ideas in the store (Apple refused plain "Melete").
 
 
 ## Ingested 2026-10-26
@@ -34,11 +34,10 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 ## Ingested 2026-11-03
 
 ## Ingested 2026-11-13
-- [ ] Needs a stupid simple name (store still Thinkpond).
 - [ ] Turn on five simple ideas a day. The code is in; deploy the cron with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-18
-- [ ] Thinkpond/Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). The store name is tracked above. Macheon is not in this repo. The hourly cron is in the code; deploy it with `npx wrangler deploy --config worker/wrangler.jsonc`.
+- [ ] Melete + Macheon: recreate it from first principles and give it our own LLM (it runs gpt-oss-120b on Workers AI today, and the daily idea and brainstorms learn from the board's votes; a model of our own is still open). Macheon is not in this repo. The hourly cron is in the code; deploy it with `npx wrangler deploy --config worker/wrangler.jsonc`.
 
 ## Ingested 2026-11-29
 
