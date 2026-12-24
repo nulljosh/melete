@@ -30,7 +30,7 @@
     '.ob-dot[data-on]{width:22px;background:var(--accent,#3B82F6)}',
     '.ob-row{display:flex;flex-direction:column;gap:10px}',
     '.ob-next{appearance:none;border:0;border-radius:999px;padding:14px 20px;font:inherit;font-size:16px;font-weight:600;',
-    'background:var(--accent,#3B82F6);color:#fff;cursor:pointer}',
+    'background:var(--accent,#3B82F6);color:var(--on-accent,#fff);cursor:pointer}',
     '.ob-skip{appearance:none;border:0;background:none;font:inherit;font-size:15px;padding:10px;color:var(--text2,rgba(232,232,240,.6));cursor:pointer}',
     '.ob-next:focus-visible,.ob-skip:focus-visible{outline:2px solid var(--accent,#3B82F6);outline-offset:3px}',
     '@media (prefers-reduced-motion:reduce){.ob-slide{animation:none}}'
