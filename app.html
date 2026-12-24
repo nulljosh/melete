@@ -606,6 +606,11 @@
                     </div>
                     <div class="comments-section" id="comments-${p.id}" onclick="event.stopPropagation()">
                         <div id="prior-${p.id}" data-q="${escapeHtml(p.title)}" style="margin-bottom:16px"></div>
+                        ${isLoggedIn() && !String(p.id).startsWith('seed-') ? `
+                        <div id="build-${p.id}" style="margin-bottom:16px">
+                            <button class="btn" onclick="buildIdea('${p.id}')">Build it</button>
+                            <div class="error"></div>
+                        </div>` : ''}
                         <div id="comments-list-${p.id}"></div>
                         ${isLoggedIn() ? `
                         <div class="comment-input-row">
@@ -639,6 +644,33 @@
             } catch {
                 box.innerHTML = '';
             }
+        }
+
+        // A small working version of the idea, written on the spot. The sandbox has no allow-same-origin on
+        // purpose: the page is model output and must not reach this site's login.
+        async function buildIdea(id) {
+            const box = document.getElementById('build-' + id);
+            const btn = box.querySelector('button');
+            const errorEl = box.querySelector('.error');
+            errorEl.textContent = '';
+            btn.disabled = true; btn.textContent = 'Building...';
+            try {
+                const res = await fetch(`${API_BASE}/api/ai?type=build`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken() },
+                    body: JSON.stringify({ id })
+                });
+                const data = await res.json();
+                if (!res.ok) { errorEl.textContent = data.error || 'Failed to build this idea'; return; }
+                box.querySelector('iframe')?.remove();
+                const frame = document.createElement('iframe');
+                frame.setAttribute('sandbox', 'allow-scripts');
+                frame.title = 'Working version of this idea';
+                frame.style.cssText = 'width:100%;height:480px;margin-top:12px;border:1px solid var(--border);border-radius:8px;background:#fff';
+                frame.srcdoc = data.html;
+                box.appendChild(frame);
+            } catch (e) { errorEl.textContent = 'Network error: ' + e.message; }
+            finally { btn.disabled = false; btn.textContent = box.querySelector('iframe') ? 'Build it again' : 'Build it'; }
         }
 
         const FEED_BATCH_SIZE = 20;

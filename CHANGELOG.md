@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Web: ideas can be built. Open one while signed in and press Build it, and Melete writes a small working version of it, one page you can try right there. It is not saved.
 - Five new ideas a day instead of one, every three hours from 09:00 to 21:00 UTC, each with its build brief. The writer is told to keep them stupid simple: one screen, one job, small enough to build in a weekend.
 - Brainstorms learn from votes too, the same way the daily idea does.
 

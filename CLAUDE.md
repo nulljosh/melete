@@ -53,7 +53,7 @@ npm i --no-save playwright && node scripts/screenshots.mjs
 - index.html (landing page in the Themis style: laurel field, `melete.svg` engraving, footer tiles `mt-*.webp`, engraved wordmark)
 - theme.js (shared light/dark control for every page -- see Theme below)
 - api/posts.js (GET/POST posts, seed data fallback)
-- api/ai.js (?type=generate|enrich|idea-base|notes|rfs -- all the AI paths, server-side)
+- api/ai.js (?type=generate|enrich|build|idea-base|notes|rfs -- all the AI paths, server-side)
 - api/_lib/spark.js (client for the jaybulb-api Worker, which keeps rows in D1 and files in KV)
 - worker/worker.js (cron trigger only -- calls the API above, holds no logic)
 - sw.js
