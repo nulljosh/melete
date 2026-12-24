@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Web: the landing page shows Safari's App Store banner on iPhone again, now that the store name is Melete Ideas.
+
 - Brainstorms learn from votes too, the same way the daily idea does.
 
 - The daily idea now learns from votes. The writer sees up to five of its own past ideas that people voted up, and is told to match what makes them useful without copying them.
