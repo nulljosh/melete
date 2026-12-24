@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Web: Safari on iPhone shows the App Store banner on the landing page again. It was held back while the store still said Thinkpond.
+
 - Brainstorms learn from votes too, the same way the daily idea does.
 
 - The daily idea now learns from votes. The writer sees up to five of its own past ideas that people voted up, and is told to match what makes them useful without copying them.
