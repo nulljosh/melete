@@ -4,7 +4,7 @@
 
 Drop an idea in. Watch it ripple.
 
-Most ideas die at the same step. Somebody says "someone should build that," and nobody writes the plan. Melete does the writing. People post ideas, vote on them and argue in the comments. A model writes a build spec and a plan for each idea, and a judge pass throws out the generic ones. Every morning the feed gets one new idea on its own, so it is never empty. It runs at [melete.jaybulb.com](https://melete.jaybulb.com), with iPhone, Mac and Apple Watch apps.
+Most ideas die at the same step. Somebody says "someone should build that," and nobody writes the plan. Melete does the writing. People post ideas, vote on them and argue in the comments. A model writes a build spec and a plan for each idea, and a judge pass throws out the generic ones. The feed gets five new ideas a day on its own, so it is never empty. It runs at [melete.jaybulb.com](https://melete.jaybulb.com), with iPhone, Mac and Apple Watch apps.
 
 ## Core mechanic: write, judge, then plan
 
@@ -21,7 +21,7 @@ The feed sorts by New or Trending. Tags and categories filter it. When the datab
 - **Web**: plain HTML, CSS and JavaScript with no build step. `index.html` is the landing page and `app.html` is the app. The service worker is network first.
 - **API**: Cloudflare Pages Functions. One catch-all route sends each `/api/*` call to a handler in `api/`.
 - **Data**: rows in D1 and files in KV, behind the `jaybulb-api` Worker. `api/_lib/spark.js` is the only client.
-- **Cron**: Pages cannot hold a schedule. `worker/` is a small Worker that fires every hour. At 09:00 UTC it makes two authenticated calls: generate, then enrich the new idea. In the other hours it enriches one older idea that has no brief.
+- **Cron**: Pages cannot hold a schedule. `worker/` is a small Worker that fires every hour. At 09:00, 12:00, 15:00, 18:00 and 21:00 UTC it makes two authenticated calls: generate, then enrich the new idea. In the other hours it enriches one older idea that has no brief.
 - **Auth**: email and password, GitHub OAuth, and Sign in with Apple on the native apps. Sessions are JWTs. Mail goes out through Resend.
 
 ## App Store matches

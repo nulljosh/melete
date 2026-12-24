@@ -46,4 +46,10 @@ describe('daily idea cron', () => {
     await tick('2026-12-18T09:00:00Z');
     expect(calls()).toEqual([['generate', undefined], ['enrich', 'post-3']]);
   });
+
+  it('writes another idea later the same day', async () => {
+    site([{ id: 'post-3', enriched: true, author: { username: 'gemma' }, createdAt: '2026-12-18T09:01:00Z' }], Response.json({ post: { id: 'post-4' } }, { status: 201 }));
+    await tick('2026-12-18T18:00:00Z');
+    expect(calls()).toEqual([['generate', undefined], ['enrich', 'post-4']]);
+  });
 });

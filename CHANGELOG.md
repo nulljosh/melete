@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Five new ideas a day instead of one, every three hours from 09:00 to 21:00 UTC, each with its build brief. The writer is told to keep them stupid simple: one screen, one job, small enough to build in a weekend.
 - Brainstorms learn from votes too, the same way the daily idea does.
 
 - The daily idea now learns from votes. The writer sees up to five of its own past ideas that people voted up, and is told to match what makes them useful without copying them.

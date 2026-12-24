@@ -141,6 +141,7 @@ async function handleGenerate(req, res) {
     text = await callGemma(
       `Invent one software idea for a public idea board. Category: ${category}. ${start}\n` +
       `Find one specific, annoying job they do by hand today that software could kill. Not a generic tracker, list, calendar, splitter or "shared X". No apps for roommates or families.\n` +
+      `Keep it stupid simple: one screen, one job, no accounts or hardware, small enough for one person to build in a weekend, and clear to a ten-year-old.\n` +
       `Title: under 8 words, names the thing, no colon.\n` +
       `Content: two sentences, under 45 words total. First says the pain, second says what the app does. Plain words, no hype.\n` +
       likedText +

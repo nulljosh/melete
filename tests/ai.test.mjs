@@ -173,6 +173,10 @@ describe('generate learns from votes', () => {
     expect(prompts[0]).toContain('- Swap finder for night nurses: Swaps happen by text.');
     expect(prompts[0]).not.toContain('Nobody liked this one');
   });
+  it('asks for an idea one person can build in a weekend', async () => {
+    await generate();
+    expect(prompts[0]).toContain('stupid simple');
+  });
   it('will not post a copy of a liked idea', async () => {
     draft = 'Swap finder for night nurses';
     expect((await generate()).status).toBe(422);

@@ -16,7 +16,7 @@ A person who posts and reads ideas on the web and brainstorms more than once a d
 
 ## Cost to serve
 
-Workers AI runs through `api/ai.js`. A cron Worker asks for one scheduled idea a day at 09:00. In the other hours it enriches at most one older idea, and stops when none are waiting. Enrich also runs when a signed-in person asks, rate limited per IP. Email goes through the jaybulb-api mail path, with Resend as a fallback that bills per email. The repo sets no cap on Resend. Hosting is Cloudflare.
+Workers AI runs through `api/ai.js`. A cron Worker asks for five scheduled ideas a day, every three hours from 09:00 to 21:00 UTC. In the other hours it enriches at most one older idea, and stops when none are waiting. Enrich also runs when a signed-in person asks, rate limited per IP. Email goes through the jaybulb-api mail path, with Resend as a fallback that bills per email. The repo sets no cap on Resend. Hosting is Cloudflare.
 
 ## Where we are
 
