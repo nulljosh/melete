@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- The old name Spark is gone from places that still showed it: public profile pages, the password reset page, downloaded idea files, the iPhone Face ID prompt and the Mac widgets.
 - Web: ideas can be built. Open one while signed in and press Build it, and Melete writes a small working version of it, one page you can try right there. It is not saved.
 - Web: the feed no longer refreshes over an open idea, which wiped half-typed comments. The welcome screen's Next button is readable in dark mode.
 - Five new ideas a day instead of one, every three hours from 09:00 to 21:00 UTC, each with its build brief. The writer is told to keep them stupid simple: one screen, one job, small enough to build in a weekend.

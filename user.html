@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="pageTitle">User Profile — Spark</title>
+    <title id="pageTitle">User Profile — Melete</title>
     <script src="/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,7 +202,7 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1>Spark</h1>
+            <h1>Melete</h1>
             <div style="display: flex; gap: 15px;">
                 <button class="theme-btn" data-theme-toggle type="button" title="Switch to light mode" aria-label="Switch to light mode">&#9790;</button>
                 <a href="/">← Back to Feed</a>
@@ -306,7 +306,7 @@
         }
 
         function render(user, posts) {
-            document.getElementById('pageTitle').textContent = `${user.username} — Spark`;
+            document.getElementById('pageTitle').textContent = `${user.username} — Melete`;
             const joined = new Date(user.joinedAt).toLocaleDateString();
             const safeUsername = escapeHtml(user.username);
             const initial = escapeHtml(user.username.charAt(0).toUpperCase());
