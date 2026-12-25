@@ -15,14 +15,14 @@ const { isPro, BRAINSTORMS } = require('./_lib/pro');
 const GEMMA_MODEL = '@cf/openai/gpt-oss-120b';
 
 // SPARK_AI_MODEL names a model of our own on Workers AI. It goes first when set, and
-// the stock model answers if it fails or says nothing, so trying one cannot stop the feed.
-async function callGemma(prompt, maxTokens = 1200, temperature = 0.9) {
+// the stock model answers if it fails or its answer cannot be used, so trying one cannot stop the feed.
+async function callGemma(prompt, maxTokens = 1200, temperature = 0.9, usable = Boolean) {
   const own = process.env.SPARK_AI_MODEL;
   if (own) {
     try {
       const text = await runModel(own, prompt, maxTokens, temperature);
-      if (text) return text;
-      console.error('[AI] Own model returned nothing, using the stock one');
+      if (usable(text)) return text;
+      console.error('[AI] Own model gave nothing usable, using the stock one');
     } catch (err) { console.error('[AI] Own model failed, using the stock one:', err.message); }
   }
   return runModel(GEMMA_MODEL, prompt, maxTokens, temperature);
@@ -56,6 +56,13 @@ function parseJsonish(text) {
   try { return JSON.parse(clean.slice(start, end + 1)); } catch { return null; }
 }
 
+// What each caller can use from an answer.
+const hasIdea = text => { const i = parseJsonish(text); return !!(i && i.title && i.content); };
+const hasVerdict = text => typeof (parseJsonish(text) || {}).specific === 'boolean';
+const hasBrief = text => { const b = parseJsonish(text); return !!(b && b.spec && b.plan); };
+const ideasIn = text => ((parseJsonish(text) || {}).ideas || []).filter(i => i && i.title && i.content).slice(0, 3);
+const PAGE = /<(?:!doctype html|html)[\s\S]*<\/html>/i;
+
 // --- generate (cron: post one AI idea) ---
 
 const words = t => new Set(String(t).toLowerCase().match(/[a-z0-9]+/g) || []);
@@ -88,7 +95,7 @@ async function judgeIdea(idea, ask = callGemma) {
       `Specific: a real group of people, one concrete job they do by hand today, and exactly what the app does about it.\n` +
       `Title: ${idea.title}\nContent: ${idea.content}\n\n` +
       `Reply with ONLY JSON: {"specific": true or false, "reason": "under 12 words"}`,
-      300, 0.2
+      300, 0.2, hasVerdict
     ));
   } catch { return { ok: true }; }
   if (verdict && verdict.specific === false) return { ok: false, reason: String(verdict.reason || 'generic') };
@@ -160,7 +167,8 @@ async function handleGenerate(req, res) {
       `Content: two sentences, under 45 words total. First says the pain, second says what the app does. Plain words, no hype.\n` +
       likedText +
       `Already posted, do not repeat:\n${recentTitles}\n\n` +
-      `Reply with ONLY JSON: {"title": "...", "content": "..."}`
+      `Reply with ONLY JSON: {"title": "...", "content": "..."}`,
+      undefined, undefined, hasIdea
     );
     idea = parseJsonish(text);
     if (idea && idea.title && idea.content && !tooSimilar(idea.title, taken)) {
@@ -229,7 +237,7 @@ async function handleEnrich(req, res) {
         `spec: 3 to 5 markdown bullets, each under 15 words: the core screen, the one feature that matters, data source, what to leave out.\n` +
         `plan: 4 to 6 numbered steps, each under 15 words, first step shippable in a weekend.\n` +
         `No intro, no filler, no "user-friendly". Reply with ONLY JSON: {"spec": "...", "plan": "..."}`,
-        1200
+        1200, undefined, hasBrief
       );
       const gen = parseJsonish(text);
       if (!gen) return res.status(422).json({ error: 'Model returned unparseable enrichment', raw: text.slice(0, 300) });
@@ -280,10 +288,10 @@ async function handleBuild(req, res) {
     `One HTML file with its CSS and JavaScript inside. No libraries, links, images, network calls, form tags, pop-ups, cookies or localStorage; keep data in memory.\n` +
     `White background, cool greys, dark text, fits a phone. Plain English, no emojis, no em dashes.\n` +
     `Reply with ONLY the HTML, from <!doctype html> to </html>.`,
-    6000, 0.4
+    6000, 0.4, t => PAGE.test(t)
   );
   // A page cut off at the token limit has no closing tag, and half a script does nothing.
-  const page = text.match(/<(?:!doctype html|html)[\s\S]*<\/html>/i);
+  const page = text.match(PAGE);
   if (!page) return res.status(422).json({ error: 'That one did not come together. Try again.' });
   return res.status(200).json({ html: page[0] });
 }
@@ -329,9 +337,9 @@ async function handleIdeaBase(req, res) {
       `Title under 8 words, no colon. Content two sentences, under 45 words: the pain, then what the app does. Plain words, no hype.\n` +
       likedPrompt(liked, 'stay on the topic above and do not repeat them') +
       `Reply with ONLY JSON: {"ideas": [{"title": "...", "content": "..."}]}`,
-      2000
+      2000, undefined, t => ideasIn(t).length > 0
     );
-    const ideas = ((parseJsonish(text) || {}).ideas || []).filter(i => i && i.title && i.content).slice(0, 3);
+    const ideas = ideasIn(text);
     if (!ideas.length) return res.status(422).json({ error: 'Model returned no ideas', raw: String(text).slice(0, 300) });
 
     const post_ids = [];
