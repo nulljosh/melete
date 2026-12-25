@@ -238,6 +238,53 @@ describe('build writes a working page for an idea', () => {
   });
 });
 
+describe('a model of our own', () => {
+  const STOCK = '@cf/openai/gpt-oss-120b';
+  const OWN = '@cf/example/own-model';
+  const realFetch = globalThis.fetch;
+  const realKey = process.env.SPARK_SERVICE_KEY;
+  const realModel = process.env.SPARK_AI_MODEL;
+  let used, own;
+  beforeEach(() => {
+    process.env.SPARK_DAEMON_SECRET = 'test-secret';
+    process.env.SPARK_SERVICE_KEY = 'svc';
+    process.env.SPARK_AI_MODEL = OWN;
+    used = [];
+    const brief = { response: '{"spec": "- One button", "plan": "1. Ship it"}' };
+    own = () => brief;
+    globalThis.__env = { AI: { run: async model => { used.push(model); return model === OWN ? own() : brief; } } };
+    globalThis.fetch = async () => Response.json([{ title: 'Hive log', content: 'Pain. Fix.', category: 'tech' }]);
+  });
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    delete globalThis.__env;
+    if (realKey === undefined) delete process.env.SPARK_SERVICE_KEY; else process.env.SPARK_SERVICE_KEY = realKey;
+    if (realModel === undefined) delete process.env.SPARK_AI_MODEL; else process.env.SPARK_AI_MODEL = realModel;
+  });
+  const enrich = async () => {
+    const { res, state } = mkRes();
+    await ai(mkReq('Bearer test-secret', { id: 'post-1' }), res);
+    return state.status;
+  };
+
+  it('stays on the stock model when none is set', async () => {
+    delete process.env.SPARK_AI_MODEL;
+    expect(await enrich()).toBe(200);
+    expect(used).toEqual([STOCK]);
+  });
+  it('uses ours when it is set', async () => {
+    expect(await enrich()).toBe(200);
+    expect(used).toEqual([OWN]);
+  });
+  it('falls back to the stock model when ours fails or says nothing', async () => {
+    own = () => { throw new Error('no such model'); };
+    expect(await enrich()).toBe(200);
+    own = () => ({ response: '' });
+    expect(await enrich()).toBe(200);
+    expect(used).toEqual([OWN, STOCK, OWN, STOCK]);
+  });
+});
+
 describe('daily seeds from the X bookmarks', () => {
   const { SEEDS, seedFor } = require('../api/_lib/seeds.js');
   it('hands out one seed per day in order, then none', () => {
