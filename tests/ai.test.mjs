@@ -283,6 +283,11 @@ describe('a model of our own', () => {
     expect(await enrich()).toBe(200);
     expect(used).toEqual([OWN, STOCK, OWN, STOCK]);
   });
+  it('falls back to the stock model when ours answers with something unusable', async () => {
+    own = () => ({ response: 'Sure! Here is a plan.' });
+    expect(await enrich()).toBe(200);
+    expect(used).toEqual([OWN, STOCK]);
+  });
 });
 
 describe('daily seeds from the X bookmarks', () => {

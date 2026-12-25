@@ -189,7 +189,7 @@ Rows live in D1 and files live in KV, behind the `jaybulb-api` Worker. The schem
 - **Cron**: `npx wrangler deploy --config worker/wrangler.jsonc`.
 - **Pages secrets**, set with `npx wrangler pages secret put <NAME> --project-name sparkjar`: `JWT_SECRET`, `SPARK_SERVICE_KEY`, `SPARK_DAEMON_SECRET`, `RESEND_API_KEY`, `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID`.
 - **Optional**: `SPARK_API_URL`, if the data Worker is not at the default host.
-- **Our own model**: set `SPARK_AI_MODEL` in `wrangler.toml` to the name of a chat model on Workers AI. It is not set today. If that model fails or returns nothing, `gpt-oss-120b` answers instead.
+- **Our own model**: set `SPARK_AI_MODEL` in `wrangler.toml` to the name of a chat model on Workers AI. It is not set today. If that model fails or its answer cannot be used, `gpt-oss-120b` answers instead.
 - **Public variables**, in `wrangler.toml`: `ALLOWED_ORIGIN`, `APP_URL`, `APPLE_CLIENT_ID` (the bundle ID).
 - **Worker secret**: `SPARK_DAEMON_SECRET` on the cron Worker, the same value as on Pages.
 - **Old host**: `melete.jaybulb.com` still serves the GitHub OAuth callback. Do not retire it.
