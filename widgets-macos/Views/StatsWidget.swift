@@ -9,7 +9,7 @@ struct StatsWidget: Widget {
             StatsWidgetView(entry: entry)
                 .containerBackground(.fill.tertiary, for: .widget)
         }
-        .configurationDisplayName("Spark Stats")
+        .configurationDisplayName("Melete Stats")
         .description("Total posts, votes, and active users at a glance.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
@@ -91,7 +91,7 @@ struct StatsWidgetView: View {
             HStack {
                 Image(systemName: "chart.bar.fill")
                     .foregroundStyle(Color.sparkBlue)
-                Text("Spark Stats")
+                Text("Melete Stats")
                     .font(.caption.bold())
                     .foregroundStyle(.secondary)
                 Spacer()

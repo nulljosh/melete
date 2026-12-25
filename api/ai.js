@@ -468,7 +468,7 @@ async function handleNotes(req, res) {
 
   const markdown = lines.filter(l => l !== null).join('\n');
   res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
-  res.setHeader('Content-Disposition', `attachment; filename="spark-${p.id}.md"`);
+  res.setHeader('Content-Disposition', `attachment; filename="melete-${p.id}.md"`);
   return res.status(200).send(markdown);
 }
 
