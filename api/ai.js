@@ -14,10 +14,24 @@ const { isPro, BRAINSTORMS } = require('./_lib/pro');
 // deepseek-v4 are not).
 const GEMMA_MODEL = '@cf/openai/gpt-oss-120b';
 
+// SPARK_AI_MODEL names a model of our own on Workers AI. It goes first when set, and
+// the stock model answers if it fails or says nothing, so trying one cannot stop the feed.
 async function callGemma(prompt, maxTokens = 1200, temperature = 0.9) {
+  const own = process.env.SPARK_AI_MODEL;
+  if (own) {
+    try {
+      const text = await runModel(own, prompt, maxTokens, temperature);
+      if (text) return text;
+      console.error('[AI] Own model returned nothing, using the stock one');
+    } catch (err) { console.error('[AI] Own model failed, using the stock one:', err.message); }
+  }
+  return runModel(GEMMA_MODEL, prompt, maxTokens, temperature);
+}
+
+async function runModel(model, prompt, maxTokens, temperature) {
   const ai = globalThis.__env && globalThis.__env.AI;
   if (!ai) throw new Error('AI binding unavailable');
-  const out = await ai.run(GEMMA_MODEL, {
+  const out = await ai.run(model, {
     messages: [{ role: 'user', content: prompt }],
     temperature,
     max_tokens: maxTokens
