@@ -29,8 +29,9 @@ async function getGithubUser(token) {
 }
 
 module.exports = async function handler(req, res) {
-  const { code, error } = req.query;
-  if (error || !code) {
+  const { code, error, state } = req.query;
+  const expected = /(?:^|;\s*)gh_state=([a-f0-9]+)/.exec(req.headers?.cookie || '')?.[1];
+  if (error || !code || !expected || state !== expected) {
     return res.writeHead(302, { Location: `${SITE_URL}/?auth_error=github_denied` }).end();
   }
   if (!process.env.GITHUB_CLIENT_ID || !process.env.GITHUB_CLIENT_SECRET) {
