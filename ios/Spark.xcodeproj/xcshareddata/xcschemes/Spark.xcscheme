@@ -30,6 +30,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "6DCB7D5BCB215413B6058CD8"
+               BuildableName = "SparkTests.xctest"
+               BlueprintName = "SparkTests"
+               ReferencedContainer = "container:Spark.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "BCBDA426CF600E98E32BE0A2"
                BuildableName = "SparkUITests.xctest"
                BlueprintName = "SparkUITests"
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "BCBDA426CF600E98E32BE0A2"
                BuildableName = "SparkUITests.xctest"
                BlueprintName = "SparkUITests"
+               ReferencedContainer = "container:Spark.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "6DCB7D5BCB215413B6058CD8"
+               BuildableName = "SparkTests.xctest"
+               BlueprintName = "SparkTests"
                ReferencedContainer = "container:Spark.xcodeproj">
             </BuildableReference>
          </TestableReference>

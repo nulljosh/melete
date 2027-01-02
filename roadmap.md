@@ -20,7 +20,7 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 - [ ] Two probe accounts from August: `probe1786367989`, `probe1786367990b`. Needs Joshua's yes before deleting.
 
 ## Toward 4.0
-- [ ] Web: the floating Generate Ideas and New Idea buttons cover the feed on phones. Give them a place of their own.
+- [ ] iPhone: try an app you built on a real phone: photos from the camera, Save the PDF, Change it, Undo. Only the Mac side has been run (2026-12-30).
 - [ ] QA every web screen again, light and dark, desktop and phone, when 4.0 is ready.
 - [ ] Launch colour: the simulator shows a white launch frame before the laurel splash although `UILaunchScreen` names `LaunchBackground` and the asset compiles. Check on a phone before 3.2 ships.
 - [ ] Store listing: check that the live icon and screenshots show the Flint icon and name. The name is settled: Flint in the app, Flint Ideas in the store from the next version (the live listing still says Thinkpond).
@@ -51,7 +51,6 @@ Only what is still open. History lives in git and `CHANGELOG.md`. The loop runs 
 
 ## Flint, 2026-12-28
 - [ ] Build it: test it signed in on the live site (flint.jaybulb.com), start to finish. Open app, Change it and the PDF were checked on a local copy with the real models (2026-12-28).
-- [ ] iPhone and Mac: built apps cannot remember data or save a PDF in the native preview, and there is no Change it. The share link opens them in the browser, where they work. Do this before the next versions go to Apple.
 - [ ] Send the new iPhone and Mac versions to Apple (owner's yes first).
 - [ ] Rewrite the ~108 older wordy AI ideas in the feed. The code is in: the cron shortens one in each hour that writes no new idea, about six days for all of them. Deploy the site with `npm run deploy`, then the cron with `npx wrangler deploy --config worker/wrangler.jsonc`, and tick this when the cron log stops saying any were wordy.
 - [ ] Project Folder Pack: the built app says its download is ready, but the preview cannot download files. Fix the download.

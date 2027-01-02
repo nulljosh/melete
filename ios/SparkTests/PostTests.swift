@@ -68,3 +68,34 @@ final class PostTests: XCTestCase {
         XCTAssertEqual(post.id, "")
     }
 }
+
+/// What a built app may save, and what it may not.
+final class BuiltAppTests: XCTestCase {
+    private let one = BuiltPage(html: "", share: "testversion1", root: "testversion1")
+    private let two = BuiltPage(html: "", share: "testversion2", root: "testversion1")
+
+    override func tearDown() {
+        for name in ["version-testversion1", "version-testversion2", "app-testversion1"] {
+            try? FileManager.default.removeItem(at: .applicationSupportDirectory.appending(path: "BuiltApps/\(name).json"))
+        }
+    }
+
+    func testANewVersionCannotSpoilTheOldOnesData() throws {
+        try BuiltData.write("{\"n\":1}", one)
+        try BuiltData.carry(from: one, to: "testversion2")
+        XCTAssertEqual(BuiltData.read(two), "{\"n\":1}")
+        try BuiltData.write("garbled", two)
+        XCTAssertEqual(BuiltData.read(one), "{\"n\":1}")
+    }
+
+    func testAKeyThatIsNotOursNeverBecomesAFile() throws {
+        let odd = BuiltPage(html: "", share: "../../etc/pw", root: "../../etc/pw")
+        try BuiltData.write("x", odd)
+        XCTAssertNil(BuiltData.read(odd))
+    }
+
+    func testOnlyARealPDFIsOffered() {
+        XCTAssertNil(PDFFile(base64: Data("<html>".utf8).base64EncodedString(), name: "a"))
+        XCTAssertEqual(PDFFile(base64: Data("%PDF-1.4".utf8).base64EncodedString(), name: "../my report")?.name, "myreport")
+    }
+}

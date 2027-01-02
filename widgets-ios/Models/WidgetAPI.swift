@@ -1,7 +1,7 @@
 import Foundation
 
 struct WidgetAPI {
-    static let baseURL = "https://melete.jaybulb.com"
+    static let baseURL = "https://flint.jaybulb.com"
     private static nonisolated(unsafe) let defaults = UserDefaults(suiteName: "group.com.jt.spark")
 
     private static var session: URLSession {

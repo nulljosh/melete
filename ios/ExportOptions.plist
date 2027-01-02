@@ -14,6 +14,8 @@
 		<string>Sparkjar iOS App Store 20260810</string>
 		<key>com.heyitsmejosh.spark.widgets</key>
 		<string>Spark Widgets App Store</string>
+		<key>com.heyitsmejosh.spark.watchos</key>
+		<string>Flint Watch App Store</string>
 	</dict>
 	<key>destination</key>
 	<string>export</string>

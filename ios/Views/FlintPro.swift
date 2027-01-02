@@ -61,7 +61,7 @@ struct FlintProView: View {
         }
         .subscriptionStoreControlStyle(.picker)
         .subscriptionStoreButtonLabel(.multiline)
-        .subscriptionStorePolicyDestination(url: URL(string: "https://melete.jaybulb.com/support.html#privacy")!, for: .privacyPolicy)
+        .subscriptionStorePolicyDestination(url: URL(string: "https://flint.jaybulb.com/support.html#privacy")!, for: .privacyPolicy)
         .subscriptionStorePolicyDestination(url: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!, for: .termsOfService)
         .storeButton(.visible, for: .restorePurchases)
         .storeButton(.visible, for: .cancellation)

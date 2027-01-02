@@ -141,7 +141,7 @@ final class AppState {
     }
 
     func exportPostURL(postId: String) -> URL {
-        URL(string: "https://melete.jaybulb.com/api/ai?type=notes&id=\(postId)")!
+        URL(string: "https://flint.jaybulb.com/api/ai?type=notes&id=\(postId)")!
     }
 
     func fetchIdeaBases() async throws -> [IdeaBase] {

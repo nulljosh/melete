@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Web: New Idea and Brainstorm sit in a toolbar above the feed. They no longer float over it.
+- iPhone and Mac: apps you build remember what you typed, and can save a PDF and use your photos.
+- iPhone and Mac: Change it. Say what to change, and take it back with Undo last change. Your data comes along.
+- iPhone and Mac: an app you built opens again next time, with its data.
+
 ## [3.4.0] - 2026-12-30
 
 - Every idea is now Apache 2.0, automatically. The idea, the New Idea screen, the Markdown export, the API and the terms all say so.

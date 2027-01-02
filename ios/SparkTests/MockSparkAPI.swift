@@ -71,7 +71,7 @@ final class MockSparkAPI: SparkAPIProtocol, @unchecked Sendable {
         return post
     }
 
-    func createPost(title: String, content: String, category: String) async throws -> Post {
+    func createPost(title: String, content: String, category: String, linkedRepo: String?) async throws -> Post {
         createPostCallCount += 1
         return try createPostResult.get()
     }
@@ -111,6 +111,11 @@ final class MockSparkAPI: SparkAPIProtocol, @unchecked Sendable {
         return try fetchUserProfileResult.get()
     }
 
+    func deleteAccount() async throws {}
+    func requestEnrichment(postId: String) async throws {}
+    func fetchIdeaBases(offset: Int) async throws -> [IdeaBase] { [] }
+    func createIdeaBase(topic: String, description: String?) async throws -> IdeaBase { throw URLError(.unsupportedURL) }
+
     func saveToken(_ token: String) {
         savedToken = token
     }
@@ -122,5 +127,13 @@ final class MockSparkAPI: SparkAPIProtocol, @unchecked Sendable {
     func clearToken() {
         savedToken = nil
         tokenCleared = true
+    }
+}
+
+extension Post {
+    /// The fields most tests care about.
+    init(id: String, title: String, content: String?, category: String, score: Int, author: Author?, createdAt: String?) {
+        self.init(id: id, title: title, content: content, category: category, score: score, author: author, createdAt: createdAt,
+                  enriched: nil, enrichmentSpec: nil, enrichmentPlan: nil, linkedRepo: nil, enrichmentRequestedAt: nil)
     }
 }

@@ -30,7 +30,7 @@ struct PostDetailView: View {
                     .font(.body)
                     .textSelection(.enabled)
                 if !currentPost.id.hasPrefix("seed-") {
-                    BuildSection(postId: currentPost.id)
+                    BuildSection(postId: currentPost.id, linked: currentPost.linkedRepo)
                         .id(currentPost.id)
                 }
 
